@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "screenpipe": {
+      "type": "local",
+      "command": ["npx", "-y", "screenpipe-mcp@latest"],
+      "enabled": true
+    },
+    "computer-use": {
+      "type": "local",
+      "command": ["C:\\tools\\computer-use-mcp\\.venv\\Scripts\\python.exe", "-m", "computer_use.mcp_server"],
+      "enabled": true,
+      "environment": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  },
+  "permission": {
+    "computer-use_*": "ask",
+    "edit": "allow",
+    "bash": "allow",
+    "webfetch": "allow",
+    "doom_loop": "allow"
+  },
+  "agents": {
+    "build": {
+      "system": "You are an AI assistant working on the MCU_timeline project — a frontend application with HTML, CSS, and JS files in C:\\Users\\uzair\\Documents\\VS_code_projects\\MCU_timeline."
+    }
+  }
+}

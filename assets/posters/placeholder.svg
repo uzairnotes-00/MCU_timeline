@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#1b2540"/>
+      <stop offset="55%" stop-color="#080d19"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4d58d"/>
+      <stop offset="100%" stop-color="#72e6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity="0.28">
+    <circle cx="90" cy="120" r="1.5"/>
+    <circle cx="510" cy="90" r="1"/>
+    <circle cx="470" cy="210" r="2"/>
+    <circle cx="120" cy="310" r="1"/>
+    <circle cx="70" cy="620" r="2"/>
+    <circle cx="520" cy="700" r="1.5"/>
+    <circle cx="150" cy="780" r="1"/>
+  </g>
+  <g transform="translate(300 390)">
+    <circle r="92" fill="none" stroke="url(#line)" stroke-width="2" opacity="0.75"/>
+    <circle r="76" fill="#050810" stroke="#f4d58d" stroke-opacity="0.45"/>
+    <path d="M0 -58 L13 -18 L56 -18 L21 7 L34 48 L0 23 L-34 48 L-21 7 L-56 -18 L-13 -18 Z" fill="#f4d58d"/>
+    <path d="M0 -34 L7 -8 L34 -8 L12 7 L22 30 L0 15 L-22 30 L-12 7 L-34 -8 L-7 -8 Z" fill="#fff8e7" opacity="0.55"/>
+  </g>
+  <text x="300" y="586" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="8" fill="#9fb2d6">MARVEL CINEMATIC UNIVERSE</text>
+  <text x="300" y="632" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="4" fill="#f4d58d" opacity="0.8">POSTER UNAVAILABLE</text>
+</svg>

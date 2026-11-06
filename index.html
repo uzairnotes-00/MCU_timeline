@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file:; script-src 'self' file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>The Doomsday Order · MCU Watch Timeline</title>
+  <meta name="description" content="The Doomsday Order: every MCU film, series, special and One-Shot, with the Sony, Fox, Blade and Ghost Rider universes connected across six phases.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <canvas id="timeline" tabindex="0" role="application" aria-label="Interactive Doomsday Order timeline. Use the left and right arrow keys to travel and Space to mark the selected title watched." aria-describedby="hints"></canvas>
+
+    <header id="topbar">
+      <div class="brand">
+        <p class="brand-kicker"><span class="brand-slash" aria-hidden="true"></span>Marvel Cinematic Universe · Fan watch order</p>
+        <h1>The Doomsday Order</h1>
+        <p class="brand-sub">Six phases. Five universes. One black road.</p>
+      </div>
+      <div class="progress-card" aria-label="Watch progress">
+        <div class="progress-copy">
+          <span class="progress-label">Watch progress</span>
+          <span id="progress-count" class="progress-count" aria-live="polite">0 / 119</span>
+        </div>
+        <progress id="progress-track" class="progress-track" aria-label="Watch progress" max="119" value="0"></progress>
+        <span id="progress-percent" class="progress-percent">0% complete</span>
+      </div>
+    </header>
+
+    <nav id="dock" class="dock" aria-label="Timeline controls">
+      <button id="btn-reset" class="dock-button" type="button" title="Reset the view (R)">Reset</button>
+      <button id="btn-overview" class="dock-button" type="button" title="Fit the whole timeline (O)">Overview</button>
+      <button id="btn-next" class="dock-button" type="button" title="Go to the next unwatched title (N)">Next unwatched</button>
+      <span class="dock-separator" aria-hidden="true"></span>
+      <button id="btn-explore" class="dock-button" type="button" aria-expanded="false" aria-controls="toolbar" title="Search and filter (F)">Explore</button>
+      <button id="btn-checklist" class="dock-button" type="button" aria-expanded="false" aria-controls="checklist-panel" title="Open the watch checklist (C)">Checklist</button>
+    </nav>
+
+    <section id="toolbar" class="panel panel-right hidden" aria-label="Explore and filter" aria-hidden="true">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Discover</p>
+          <h2>Filter the order</h2>
+        </div>
+        <button id="toolbar-close" class="icon-button" type="button" aria-label="Close explore panel">&times;</button>
+      </div>
+
+      <div class="search-field">
+        <input id="search-input" type="search" placeholder="Title, year, era, universe&hellip;" autocomplete="off" spellcheck="false" aria-label="Search the timeline">
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button>
+      </div>
+      <div id="search-results" class="search-results hidden" aria-live="polite"></div>
+
+      <div class="filter-section">
+        <p class="filter-label">Format</p>
+        <div id="type-chips" class="chips">
+          <button type="button" class="chip" data-type="movie" aria-pressed="false">Films</button>
+          <button type="button" class="chip" data-type="series" aria-pressed="false">Series</button>
+          <button type="button" class="chip" data-type="special" aria-pressed="false">Specials</button>
+          <button type="button" class="chip" data-type="one-shot" aria-pressed="false">One-Shots</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <p class="filter-label">Phase</p>
+        <div id="phase-chips" class="chips phase-chips" aria-label="Filter by phase"></div>
+      </div>
+
+      <div class="filter-section">
+        <p class="filter-label">Universe</p>
+        <div id="universe-chips" class="chips" aria-label="Filter by universe">
+          <button type="button" class="chip" data-universe="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-universe="mcu" aria-pressed="false">MCU</button>
+          <button type="button" class="chip" data-universe="sony" aria-pressed="false">Sony</button>
+          <button type="button" class="chip" data-universe="fox" aria-pressed="false">Fox</button>
+          <button type="button" class="chip" data-universe="blade" aria-pressed="false">Blade</button>
+          <button type="button" class="chip" data-universe="ghost-rider" aria-pressed="false">Ghost Rider</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <p class="filter-label">Priority</p>
+        <div id="relevance-chips" class="chips" aria-label="Filter by priority">
+          <button type="button" class="chip" data-relevance="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-relevance="essential" aria-pressed="false">Essential</button>
+          <button type="button" class="chip" data-relevance="important" aria-pressed="false">Important</button>
+          <button type="button" class="chip" data-relevance="context" aria-pressed="false">Context</button>
+          <button type="button" class="chip" data-relevance="optional" aria-pressed="false">Optional</button>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <label class="switch" for="filter-bridges">
+          <input type="checkbox" id="filter-bridges" checked>
+          <span>Universe bridges</span>
+        </label>
+        <label class="switch" for="filter-unwatched">
+          <input type="checkbox" id="filter-unwatched">
+          <span>Unwatched only</span>
+        </label>
+      </div>
+
+      <div class="panel-foot">
+        <span id="visible-count">119 titles</span>
+        <button id="filter-clear" class="text-button" type="button">Clear all</button>
+      </div>
+
+      <div id="phase-key" class="phase-key" aria-label="Phase gradient legend"></div>
+      <p class="source-note">Phase colors are a reading key, not an official Marvel palette.</p>
+    </section>
+
+    <aside id="info-panel" class="panel panel-right hidden" aria-label="Title details" aria-hidden="true">
+      <button id="panel-close" class="icon-button panel-close" type="button" aria-label="Close title details">&times;</button>
+      <div id="panel-body" aria-live="polite"></div>
+    </aside>
+
+    <aside id="checklist-panel" class="panel panel-left hidden" aria-label="Watch checklist" aria-hidden="true">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Your progress</p>
+          <h2>The watch file</h2>
+        </div>
+        <button id="checklist-close" class="icon-button" type="button" aria-label="Close watch checklist">&times;</button>
+      </div>
+      <div class="checklist-summary">
+        <span id="checklist-count">0 of 119 watched</span>
+        <progress id="checklist-track" class="progress-track" aria-label="Checklist progress" max="119" value="0"></progress>
+      </div>
+      <ol id="checklist-list" class="checklist-list" aria-label="Chronological watch checklist"></ol>
+    </aside>
+
+    <aside id="hover-card" class="hover-card hidden" aria-hidden="true">
+      <div id="hover-card-body"></div>
+    </aside>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <div id="hints" class="hints">
+      <span>Drag to pan</span>
+      <span>Scroll to zoom</span>
+      <span>Hover a title for the poster</span>
+      <span>Click to pin details</span>
+      <span>&larr; &rarr; to travel</span>
+      <span class="hint-credit">Posters via Wikipedia &amp; TVmaze</span>
+    </div>
+
+    <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <p class="eyebrow">Unofficial fan timeline &middot; Updated November 2026</p>
+        <h1 id="intro-title">The Doomsday Order</h1>
+        <p class="intro-lede">Every MCU film, series, special and One-Shot, with the Sony, Fox, Blade and Ghost Rider universes spliced in where they matter. Six phases. One black-road timeline.</p>
+        <div class="intro-stats">
+          <div><strong id="intro-count">119</strong><span>Titles</span></div>
+          <div><strong id="intro-movies">76</strong><span>Films</span></div>
+          <div><strong id="intro-series">35</strong><span>Series</span></div>
+          <div><strong id="intro-extras">8</strong><span>Extras</span></div>
+        </div>
+        <div id="intro-phases" class="intro-phases" aria-label="Six phase color key"></div>
+        <div class="intro-actions">
+          <button id="intro-start" class="primary-button" type="button">Begin at the beginning</button>
+          <button id="intro-overview" class="ghost-button" type="button">See the whole map</button>
+        </div>
+        <p class="intro-foot">Source: <a href="https://www.reddit.com/r/MCUWorld/comments/1wtka3d/" target="_blank" rel="noreferrer">The Doomsday Order</a>, cross-checked with Marvel Studios' Phase One–Six slate. <button id="intro-open-check" class="link-button" type="button">Open the checklist</button></p>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="noscript">This timeline needs JavaScript enabled.</p>
+    </noscript>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/connections.js"></script>
+  <script src="js/nodes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

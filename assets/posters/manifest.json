@@ -1,0 +1,645 @@
+{
+  "generated": "2026-11-05T18:15:26.454Z",
+  "results": [
+    {
+      "id": "iron-man",
+      "status": "cached",
+      "bytes": 32135
+    },
+    {
+      "id": "the-incredible-hulk",
+      "status": "cached",
+      "bytes": 36351
+    },
+    {
+      "id": "iron-man-2",
+      "status": "cached",
+      "bytes": 41526
+    },
+    {
+      "id": "a-funny-thing-happened",
+      "status": "cached",
+      "bytes": 53879
+    },
+    {
+      "id": "thor",
+      "status": "cached",
+      "bytes": 38109
+    },
+    {
+      "id": "captain-america-the-first-avenger",
+      "status": "cached",
+      "bytes": 45437
+    },
+    {
+      "id": "agent-carter-one-shot",
+      "status": "cached",
+      "bytes": 84020
+    },
+    {
+      "id": "the-consultant",
+      "status": "cached",
+      "bytes": 53879
+    },
+    {
+      "id": "the-avengers",
+      "status": "cached",
+      "bytes": 54023
+    },
+    {
+      "id": "item-47",
+      "status": "cached",
+      "bytes": 25696
+    },
+    {
+      "id": "iron-man-3",
+      "status": "cached",
+      "bytes": 49886
+    },
+    {
+      "id": "all-hail-the-king",
+      "status": "cached",
+      "bytes": 56287
+    },
+    {
+      "id": "thor-the-dark-world",
+      "status": "cached",
+      "bytes": 44550
+    },
+    {
+      "id": "captain-america-the-winter-soldier",
+      "status": "cached",
+      "bytes": 40267
+    },
+    {
+      "id": "guardians-of-the-galaxy",
+      "status": "cached",
+      "bytes": 49072
+    },
+    {
+      "id": "daredevil-s1",
+      "status": "cached",
+      "bytes": 11277
+    },
+    {
+      "id": "avengers-age-of-ultron",
+      "status": "cached",
+      "bytes": 59809
+    },
+    {
+      "id": "jessica-jones-s1",
+      "status": "cached",
+      "bytes": 21323
+    },
+    {
+      "id": "ant-man",
+      "status": "cached",
+      "bytes": 41196
+    },
+    {
+      "id": "daredevil-s2",
+      "status": "cached",
+      "bytes": 11277
+    },
+    {
+      "id": "captain-america-civil-war",
+      "status": "cached",
+      "bytes": 47095
+    },
+    {
+      "id": "luke-cage-s1",
+      "status": "cached",
+      "bytes": 20306
+    },
+    {
+      "id": "doctor-strange",
+      "status": "cached",
+      "bytes": 54526
+    },
+    {
+      "id": "iron-fist-s1",
+      "status": "cached",
+      "bytes": 19492
+    },
+    {
+      "id": "the-defenders",
+      "status": "cached",
+      "bytes": 18767
+    },
+    {
+      "id": "guardians-of-the-galaxy-vol-2",
+      "status": "cached",
+      "bytes": 228877
+    },
+    {
+      "id": "the-punisher-s1",
+      "status": "cached",
+      "bytes": 16054
+    },
+    {
+      "id": "spider-man-homecoming",
+      "status": "cached",
+      "bytes": 48417
+    },
+    {
+      "id": "jessica-jones-s2",
+      "status": "cached",
+      "bytes": 21323
+    },
+    {
+      "id": "luke-cage-s2",
+      "status": "cached",
+      "bytes": 20306
+    },
+    {
+      "id": "black-panther",
+      "status": "cached",
+      "bytes": 171618
+    },
+    {
+      "id": "iron-fist-s2",
+      "status": "cached",
+      "bytes": 19492
+    },
+    {
+      "id": "daredevil-s3",
+      "status": "cached",
+      "bytes": 11277
+    },
+    {
+      "id": "ant-man-and-the-wasp",
+      "status": "cached",
+      "bytes": 136258
+    },
+    {
+      "id": "the-punisher-s2",
+      "status": "cached",
+      "bytes": 16054
+    },
+    {
+      "id": "jessica-jones-s3",
+      "status": "cached",
+      "bytes": 21323
+    },
+    {
+      "id": "thor-ragnarok",
+      "status": "cached",
+      "bytes": 186204
+    },
+    {
+      "id": "avengers-infinity-war",
+      "status": "cached",
+      "bytes": 148837
+    },
+    {
+      "id": "captain-marvel",
+      "status": "cached",
+      "bytes": 138675
+    },
+    {
+      "id": "avengers-endgame",
+      "status": "cached",
+      "bytes": 168987
+    },
+    {
+      "id": "spider-man-far-from-home",
+      "status": "cached",
+      "bytes": 124348
+    },
+    {
+      "id": "black-widow",
+      "status": "cached",
+      "bytes": 171022
+    },
+    {
+      "id": "loki-s1",
+      "status": "cached",
+      "bytes": 15403
+    },
+    {
+      "id": "shang-chi",
+      "status": "cached",
+      "bytes": 141050
+    },
+    {
+      "id": "eternals",
+      "status": "cached",
+      "bytes": 109620
+    },
+    {
+      "id": "wandavision",
+      "status": "cached",
+      "bytes": 27314
+    },
+    {
+      "id": "spider-man-2002",
+      "status": "downloaded",
+      "bytes": 26079,
+      "url": "https://upload.wikimedia.org/wikipedia/en/6/6c/Spider-Man_%282002_film%29_poster.jpg"
+    },
+    {
+      "id": "spider-man-2",
+      "status": "downloaded",
+      "bytes": 47346,
+      "url": "https://upload.wikimedia.org/wikipedia/en/4/4e/Spider-Man_2_USA_poster.jpg"
+    },
+    {
+      "id": "spider-man-3",
+      "status": "downloaded",
+      "bytes": 23020,
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/7a/Spider-Man_3%2C_International_Poster.jpg"
+    },
+    {
+      "id": "the-amazing-spider-man",
+      "status": "downloaded",
+      "bytes": 133881,
+      "url": "https://upload.wikimedia.org/wikipedia/en/e/e0/The_Amazing_Spider-Man_%28film%29_poster.jpg"
+    },
+    {
+      "id": "the-amazing-spider-man-2",
+      "status": "downloaded",
+      "bytes": 28067,
+      "url": "https://upload.wikimedia.org/wikipedia/en/2/24/The_Amazing_Spider-Man_2_poster.jpg"
+    },
+    {
+      "id": "venom",
+      "status": "downloaded",
+      "bytes": 199224,
+      "url": "https://upload.wikimedia.org/wikipedia/en/1/10/Venom_%282018_film%29_poster.png"
+    },
+    {
+      "id": "venom-let-there-be-carnage",
+      "status": "downloaded",
+      "bytes": 110260,
+      "url": "https://upload.wikimedia.org/wikipedia/en/a/a7/Venom_Let_There_Be_Carnage_poster.jpg"
+    },
+    {
+      "id": "spider-man-into-the-spider-verse",
+      "status": "downloaded",
+      "bytes": 171942,
+      "url": "https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png"
+    },
+    {
+      "id": "spider-noir",
+      "status": "downloaded",
+      "bytes": 20367,
+      "url": "https://static.tvmaze.com/uploads/images/medium_portrait/626/1566111.jpg"
+    },
+    {
+      "id": "madame-web",
+      "status": "downloaded",
+      "bytes": 110807,
+      "url": "https://upload.wikimedia.org/wikipedia/en/f/f0/Madame_Web_%28film%29_poster.jpg"
+    },
+    {
+      "id": "kraven-the-hunter",
+      "status": "downloaded",
+      "bytes": 40777,
+      "url": "https://upload.wikimedia.org/wikipedia/en/e/ec/Kraven_the_Hunter_%28film%29_poster.jpg"
+    },
+    {
+      "id": "spider-man-no-way-home",
+      "status": "cached",
+      "bytes": 110072
+    },
+    {
+      "id": "venom-the-last-dance",
+      "status": "downloaded",
+      "bytes": 142222,
+      "url": "https://upload.wikimedia.org/wikipedia/en/a/a3/Venom_The_Last_Dance_Poster.jpg"
+    },
+    {
+      "id": "spider-man-across-the-spider-verse",
+      "status": "downloaded",
+      "bytes": 113414,
+      "url": "https://upload.wikimedia.org/wikipedia/en/b/b4/Spider-Man-_Across_the_Spider-Verse_poster.jpg"
+    },
+    {
+      "id": "spider-man-beyond-the-spider-verse",
+      "status": "downloaded",
+      "bytes": 109775,
+      "url": "https://upload.wikimedia.org/wikipedia/en/a/a0/Spider-Man_Beyond_the_Spider-Verse_logo.jpg"
+    },
+    {
+      "id": "morbius",
+      "status": "downloaded",
+      "bytes": 21248,
+      "url": "https://upload.wikimedia.org/wikipedia/en/2/2f/Morbius_%28film%29_poster.jpg"
+    },
+    {
+      "id": "x-men-origins-wolverine",
+      "status": "downloaded",
+      "bytes": 138341,
+      "url": "https://upload.wikimedia.org/wikipedia/en/0/08/X-Men_Origins_Wolverine_theatrical_poster.jpg"
+    },
+    {
+      "id": "x-men",
+      "status": "downloaded",
+      "bytes": 45662,
+      "url": "https://upload.wikimedia.org/wikipedia/en/8/81/X-MenfilmPoster.jpg"
+    },
+    {
+      "id": "x2",
+      "status": "downloaded",
+      "bytes": 87498,
+      "url": "https://upload.wikimedia.org/wikipedia/en/3/3e/X2_poster.jpg"
+    },
+    {
+      "id": "x-men-the-last-stand",
+      "status": "downloaded",
+      "bytes": 77957,
+      "url": "https://upload.wikimedia.org/wikipedia/en/1/13/X-Men_The_Last_Stand_2006_theatrical_poster.jpg"
+    },
+    {
+      "id": "the-wolverine",
+      "status": "downloaded",
+      "bytes": 23497,
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/74/The_Wolverine_posterUS.jpg"
+    },
+    {
+      "id": "x-men-first-class",
+      "status": "downloaded",
+      "bytes": 97049,
+      "url": "https://upload.wikimedia.org/wikipedia/en/5/55/X-MenFirstClassMoviePoster.jpg"
+    },
+    {
+      "id": "x-men-days-of-future-past",
+      "status": "downloaded",
+      "bytes": 24882,
+      "url": "https://upload.wikimedia.org/wikipedia/en/0/0c/X-Men_Days_of_Future_Past_poster.jpg"
+    },
+    {
+      "id": "x-men-apocalypse",
+      "status": "downloaded",
+      "bytes": 114084,
+      "url": "https://upload.wikimedia.org/wikipedia/en/0/04/X-Men_-_Apocalypse.jpg"
+    },
+    {
+      "id": "dark-phoenix",
+      "status": "downloaded",
+      "bytes": 201337,
+      "url": "https://upload.wikimedia.org/wikipedia/en/9/9e/Dark_Phoenix_%28film%29.png"
+    },
+    {
+      "id": "logan",
+      "status": "downloaded",
+      "bytes": 100512,
+      "url": "https://upload.wikimedia.org/wikipedia/en/3/37/Logan_2017_poster.jpg"
+    },
+    {
+      "id": "the-new-mutants",
+      "status": "downloaded",
+      "bytes": 44542,
+      "url": "https://upload.wikimedia.org/wikipedia/en/1/1a/TheNewMutantsPoster.jpeg"
+    },
+    {
+      "id": "deadpool",
+      "status": "downloaded",
+      "bytes": 136722,
+      "url": "https://upload.wikimedia.org/wikipedia/en/2/23/Deadpool_%282016_poster%29.png"
+    },
+    {
+      "id": "deadpool-2",
+      "status": "downloaded",
+      "bytes": 146819,
+      "url": "https://upload.wikimedia.org/wikipedia/en/c/cf/Deadpool_2_poster.jpg"
+    },
+    {
+      "id": "doctor-strange-multiverse-of-madness",
+      "status": "cached",
+      "bytes": 35336
+    },
+    {
+      "id": "what-if-s1",
+      "status": "cached",
+      "bytes": 19961
+    },
+    {
+      "id": "thor-love-and-thunder",
+      "status": "cached",
+      "bytes": 108759
+    },
+    {
+      "id": "werewolf-by-night",
+      "status": "cached",
+      "bytes": 81493
+    },
+    {
+      "id": "black-panther-wakanda-forever",
+      "status": "cached",
+      "bytes": 54347
+    },
+    {
+      "id": "the-falcon-and-the-winter-soldier",
+      "status": "cached",
+      "bytes": 18278
+    },
+    {
+      "id": "hawkeye",
+      "status": "cached",
+      "bytes": 18146
+    },
+    {
+      "id": "i-am-groot-s1",
+      "status": "cached",
+      "bytes": 11657
+    },
+    {
+      "id": "i-am-groot-s2",
+      "status": "cached",
+      "bytes": 11657
+    },
+    {
+      "id": "guardians-holiday-special",
+      "status": "cached",
+      "bytes": 93835
+    },
+    {
+      "id": "moon-knight",
+      "status": "cached",
+      "bytes": 22906
+    },
+    {
+      "id": "ms-marvel",
+      "status": "cached",
+      "bytes": 30266
+    },
+    {
+      "id": "she-hulk",
+      "status": "cached",
+      "bytes": 19077
+    },
+    {
+      "id": "ant-man-and-the-wasp-quantumania",
+      "status": "cached",
+      "bytes": 162836
+    },
+    {
+      "id": "guardians-of-the-galaxy-vol-3",
+      "status": "cached",
+      "bytes": 190134
+    },
+    {
+      "id": "secret-invasion",
+      "status": "cached",
+      "bytes": 19079
+    },
+    {
+      "id": "the-marvels",
+      "status": "cached",
+      "bytes": 79898
+    },
+    {
+      "id": "loki-s2",
+      "status": "cached",
+      "bytes": 15403
+    },
+    {
+      "id": "what-if-s2",
+      "status": "cached",
+      "bytes": 19961
+    },
+    {
+      "id": "captain-america-brave-new-world",
+      "status": "cached",
+      "bytes": 43647
+    },
+    {
+      "id": "echo",
+      "status": "cached",
+      "bytes": 18836
+    },
+    {
+      "id": "elektra",
+      "status": "attempt-failed",
+      "error": "no page image"
+    },
+    {
+      "id": "elektra",
+      "status": "attempt-failed",
+      "error": "no page image"
+    },
+    {
+      "id": "fantastic-four-2005",
+      "status": "downloaded",
+      "bytes": 22683,
+      "url": "https://upload.wikimedia.org/wikipedia/en/4/4a/Fantastic_Four_poster.jpg"
+    },
+    {
+      "id": "fantastic-four-rise-of-the-silver-surfer",
+      "status": "downloaded",
+      "bytes": 21927,
+      "url": "https://upload.wikimedia.org/wikipedia/en/e/e6/Fantastic_Four_2_Poster.jpg"
+    },
+    {
+      "id": "fantastic-four-2015",
+      "status": "downloaded",
+      "bytes": 23827,
+      "url": "https://upload.wikimedia.org/wikipedia/en/f/f4/Fantastic_Four_2015_poster.jpg"
+    },
+    {
+      "id": "blade",
+      "status": "attempt-failed",
+      "error": "no page image"
+    },
+    {
+      "id": "blade",
+      "status": "attempt-failed",
+      "error": "no page image"
+    },
+    {
+      "id": "blade-ii",
+      "status": "downloaded",
+      "bytes": 76242,
+      "url": "https://upload.wikimedia.org/wikipedia/en/6/6d/Blade_II_movie.jpg"
+    },
+    {
+      "id": "blade-trinity",
+      "status": "downloaded",
+      "bytes": 24868,
+      "url": "https://upload.wikimedia.org/wikipedia/en/8/86/Blade_Trinity_poster.JPG"
+    },
+    {
+      "id": "ghost-rider",
+      "status": "downloaded",
+      "bytes": 19607,
+      "url": "https://upload.wikimedia.org/wikipedia/en/7/71/GhostRiderBigPoster.jpg"
+    },
+    {
+      "id": "ghost-rider-spirit-of-vengeance",
+      "status": "downloaded",
+      "bytes": 32126,
+      "url": "https://upload.wikimedia.org/wikipedia/en/2/2f/Ghost_Rider_2_Poster.jpg"
+    },
+    {
+      "id": "deadpool-and-wolverine",
+      "status": "cached",
+      "bytes": 108651
+    },
+    {
+      "id": "agatha-all-along",
+      "status": "cached",
+      "bytes": 19742
+    },
+    {
+      "id": "daredevil-born-again-s1",
+      "status": "cached",
+      "bytes": 24263
+    },
+    {
+      "id": "thunderbolts",
+      "status": "cached",
+      "bytes": 47422
+    },
+    {
+      "id": "wonder-man",
+      "status": "cached",
+      "bytes": 15785
+    },
+    {
+      "id": "eyes-of-wakanda",
+      "status": "cached",
+      "bytes": 24386
+    },
+    {
+      "id": "marvel-zombies",
+      "status": "cached",
+      "bytes": 27701
+    },
+    {
+      "id": "daredevil-born-again-s2",
+      "status": "cached",
+      "bytes": 24263
+    },
+    {
+      "id": "fantastic-four-first-steps",
+      "status": "cached",
+      "bytes": 50499
+    },
+    {
+      "id": "the-punisher-one-last-kill",
+      "status": "cached",
+      "bytes": 42520
+    },
+    {
+      "id": "spider-man-brand-new-day",
+      "status": "cached",
+      "bytes": 96155
+    },
+    {
+      "id": "visionquest",
+      "status": "cached",
+      "bytes": 17887
+    },
+    {
+      "id": "avengers-doomsday",
+      "status": "cached",
+      "bytes": 18292
+    },
+    {
+      "id": "avengers-secret-wars",
+      "status": "cached",
+      "bytes": 173978
+    }
+  ]
+}

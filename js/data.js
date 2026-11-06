@@ -1,0 +1,2667 @@
+const MCU_META = {
+  "title": "The Doomsday Order",
+  "subtitle": "One Marvel timeline · six phases · every universe",
+  "updated": "November 2026",
+  "source": "The Doomsday Order by u/TheDoc2302forreal, with Marvel Studios' official Phase One–Six line-up and r/marvelstudios phase slates.",
+  "sourceUrl": "https://www.reddit.com/r/MCUWorld/comments/1wtka3d/the_doomsday_order_everything_worth_watching/"
+};
+
+const MCU_PHASES = [
+  {
+    "name": "Phase One",
+    "saga": "The Infinity Saga",
+    "subtitle": "The Avengers assemble",
+    "years": "2008–2012",
+    "accent": "#ff5b3d",
+    "deep": "#8f1018"
+  },
+  {
+    "name": "Phase Two",
+    "saga": "The Infinity Saga",
+    "subtitle": "The Infinity Stones emerge",
+    "years": "2013–2015",
+    "accent": "#d5dde5",
+    "deep": "#53636f"
+  },
+  {
+    "name": "Phase Three",
+    "saga": "The Infinity Saga",
+    "subtitle": "The road to Infinity War",
+    "years": "2016–2019",
+    "accent": "#ef5a91",
+    "deep": "#5a1030"
+  },
+  {
+    "name": "Phase Four",
+    "saga": "The Multiverse Saga",
+    "subtitle": "The multiverse opens",
+    "years": "2021–2022",
+    "accent": "#5bd6b4",
+    "deep": "#0b443d"
+  },
+  {
+    "name": "Phase Five",
+    "saga": "The Multiverse Saga",
+    "subtitle": "The Kang era fractures",
+    "years": "2023–2025",
+    "accent": "#b88bf0",
+    "deep": "#3c1d5a"
+  },
+  {
+    "name": "Phase Six",
+    "saga": "The Multiverse Saga",
+    "subtitle": "The road to Doom",
+    "years": "2025–2027",
+    "accent": "#a8d06a",
+    "deep": "#3c4f20"
+  }
+];
+
+const MCU_UNIVERSES = {
+  "mcu": {
+    "label": "Marvel Cinematic Universe",
+    "short": "MCU",
+    "color": "#f2eee7",
+    "soft": "rgba(242, 238, 231, 0.1)"
+  },
+  "sony": {
+    "label": "Sony's Spider-Man Universe",
+    "short": "Sony",
+    "color": "#d8cfc0",
+    "soft": "rgba(216, 207, 192, 0.1)"
+  },
+  "fox": {
+    "label": "Fox's X-Men Universe",
+    "short": "Fox",
+    "color": "#c6beb4",
+    "soft": "rgba(198, 190, 180, 0.1)"
+  },
+  "blade": {
+    "label": "Blade Universe",
+    "short": "Blade",
+    "color": "#b9b3aa",
+    "soft": "rgba(185, 179, 170, 0.1)"
+  },
+  "ghost-rider": {
+    "label": "Ghost Rider Universe",
+    "short": "Ghost Rider",
+    "color": "#aaa49b",
+    "soft": "rgba(170, 164, 155, 0.1)"
+  }
+};
+
+const MCU_RELEVANCE = {
+  "essential": {
+    "label": "Essential",
+    "color": "#e62429",
+    "description": "Minimum viewing for a newcomer before Doomsday."
+  },
+  "important": {
+    "label": "Important",
+    "color": "#f2eee7",
+    "description": "Major characters and payoffs worth seeing first."
+  },
+  "context": {
+    "label": "Context",
+    "color": "#aaa49a",
+    "description": "Useful background, but not required to follow the main thread."
+  },
+  "optional": {
+    "label": "Optional",
+    "color": "#746f67",
+    "description": "Completionist material with little direct Doomsday setup."
+  }
+};
+
+const MCU_BRIDGES = [
+  {
+    "from": "spider-man-no-way-home",
+    "to": "spider-man-2002",
+    "label": "Raimi Spider-Man"
+  },
+  {
+    "from": "spider-man-no-way-home",
+    "to": "the-amazing-spider-man",
+    "label": "Webb Spider-Man"
+  },
+  {
+    "from": "spider-man-no-way-home",
+    "to": "venom-let-there-be-carnage",
+    "label": "Symbiote spillover"
+  },
+  {
+    "from": "morbius",
+    "to": "spider-man-homecoming",
+    "label": "Vulture tease"
+  },
+  {
+    "from": "doctor-strange-multiverse-of-madness",
+    "to": "x-men",
+    "label": "Professor X"
+  },
+  {
+    "from": "deadpool-and-wolverine",
+    "to": "deadpool-2",
+    "label": "Deadpool"
+  },
+  {
+    "from": "deadpool-and-wolverine",
+    "to": "logan",
+    "label": "Old Man Logan"
+  },
+  {
+    "from": "deadpool-and-wolverine",
+    "to": "x-men-origins-wolverine",
+    "label": "Weapon X"
+  },
+  {
+    "from": "deadpool-and-wolverine",
+    "to": "blade",
+    "label": "Blade"
+  },
+  {
+    "from": "deadpool-and-wolverine",
+    "to": "elektra",
+    "label": "Elektra"
+  },
+  {
+    "from": "deadpool-and-wolverine",
+    "to": "fantastic-four-2005",
+    "label": "Human Torch"
+  },
+  {
+    "from": "avengers-doomsday",
+    "to": "x-men",
+    "label": "Mutant convergence"
+  },
+  {
+    "from": "avengers-doomsday",
+    "to": "fantastic-four-first-steps",
+    "label": "First family"
+  },
+  {
+    "from": "avengers-doomsday",
+    "to": "thunderbolts",
+    "label": "New Avengers"
+  },
+  {
+    "from": "avengers-doomsday",
+    "to": "spider-man-brand-new-day",
+    "label": "Spider-Man"
+  }
+];
+
+const MCU_TIMELINE = [
+  {
+    "id": "iron-man",
+    "title": "Iron Man",
+    "type": "movie",
+    "year": 2008,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2010",
+    "status": "released",
+    "description": "Tony Stark builds a powered suit of armor and reinvents himself as Iron Man after being kidnapped.",
+    "poster": "assets/posters/iron-man.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Iron Man (2008 film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Establishes Tony Stark, the Avengers Initiative, and the MCU's founding arc."
+  },
+  {
+    "id": "the-incredible-hulk",
+    "title": "The Incredible Hulk",
+    "type": "movie",
+    "year": 2008,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2011",
+    "status": "released",
+    "description": "Bruce Banner searches for a cure while the military hunts the monster inside him.",
+    "poster": "assets/posters/the-incredible-hulk.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Incredible Hulk (film)"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Introduces Bruce Banner and Thunderbolt Ross; useful background for later Avengers politics."
+  },
+  {
+    "id": "iron-man-2",
+    "title": "Iron Man 2",
+    "type": "movie",
+    "year": 2010,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2011",
+    "status": "released",
+    "description": "Tony faces a vengeful Ivan Vanko while the world pressures him to share his arc reactor technology.",
+    "poster": "assets/posters/iron-man-2.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Iron Man 2"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Introduces Natasha Romanoff and Rhodey's War Machine; supporting Avengers background."
+  },
+  {
+    "id": "a-funny-thing-happened",
+    "title": "A Funny Thing Happened on the Way to Thor's Hammer",
+    "type": "one-shot",
+    "year": 2011,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2011",
+    "status": "released",
+    "tag": "Marvel One-Shot",
+    "description": "Coulson stops for gas and quietly foils a robbery on his way to New Mexico.",
+    "poster": "assets/posters/a-funny-thing-happened.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "A Funny Thing Happened on the Way to Thor's Hammer"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A short Coulson sidebar. Charming, but nothing here is required for Doomsday."
+  },
+  {
+    "id": "thor",
+    "title": "Thor",
+    "type": "movie",
+    "year": 2011,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2011",
+    "status": "released",
+    "description": "The arrogant god Thor is exiled to Earth and must prove himself worthy of Mjolnir.",
+    "poster": "assets/posters/thor.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Thor (film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Introduces Thor, Loki, and the Tesseract, all foundational to the Infinity Saga."
+  },
+  {
+    "id": "captain-america-the-first-avenger",
+    "title": "Captain America: The First Avenger",
+    "type": "movie",
+    "year": 2011,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The 1940s",
+    "setting": "1943–1945",
+    "status": "released",
+    "description": "Steve Rogers becomes the world's first super-soldier and sacrifices everything to stop Hydra in World War II.",
+    "poster": "assets/posters/captain-america-the-first-avenger.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Captain America: The First Avenger"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: introduces the super-soldier legacy, the Tesseract, and Bucky."
+  },
+  {
+    "id": "agent-carter-one-shot",
+    "title": "Agent Carter",
+    "type": "one-shot",
+    "year": 2013,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The 1940s",
+    "setting": "1946",
+    "status": "released",
+    "tag": "Marvel One-Shot",
+    "description": "Peggy Carter balances a desk job at the SSR with a secret mission to clear Howard Stark's name.",
+    "poster": "assets/posters/agent-carter-one-shot.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Agent Carter (film)"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A small Peggy Carter epilogue to The First Avenger; the TV series is not required."
+  },
+  {
+    "id": "the-consultant",
+    "title": "The Consultant",
+    "type": "one-shot",
+    "year": 2011,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2011",
+    "status": "released",
+    "tag": "Marvel One-Shot",
+    "description": "Coulson and Sitwell scheme to keep Emil Blonsky out of the Avengers Initiative.",
+    "poster": "assets/posters/the-consultant.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Consultant (film)"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A connective One-Shot about the Avengers Initiative's backstage politics."
+  },
+  {
+    "id": "the-avengers",
+    "title": "The Avengers",
+    "type": "movie",
+    "year": 2012,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2012",
+    "status": "released",
+    "description": "Earth's mightiest heroes unite to stop Loki and the Chitauri invasion of New York.",
+    "poster": "assets/posters/the-avengers.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Avengers (2012 film)"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the team forms and the Battle of New York reshapes the MCU."
+  },
+  {
+    "id": "item-47",
+    "title": "Item 47",
+    "type": "one-shot",
+    "year": 2012,
+    "saga": "Infinity Saga",
+    "phase": "Phase One",
+    "era": "The Avengers Initiative",
+    "setting": "2012",
+    "status": "released",
+    "tag": "Marvel One-Shot",
+    "description": "A down-on-their-luck couple finds a Chitauri weapon and turns to bank robbery.",
+    "poster": "assets/posters/item-47.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Item 47"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A post-Avengers street-level One-Shot with no direct Doomsday thread."
+  },
+  {
+    "id": "iron-man-3",
+    "title": "Iron Man 3",
+    "type": "movie",
+    "year": 2013,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Infinity Stones",
+    "setting": "2012",
+    "status": "released",
+    "description": "Tony Stark faces the Mandarin and a conspiracy that hits him without his armor.",
+    "poster": "assets/posters/iron-man-3.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Iron Man 3"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Tony's PTSD and the Extremis fallout explain his later choices and fears."
+  },
+  {
+    "id": "all-hail-the-king",
+    "title": "All Hail the King",
+    "type": "one-shot",
+    "year": 2014,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Infinity Stones",
+    "setting": "2014",
+    "status": "released",
+    "tag": "Marvel One-Shot",
+    "description": "Trevor Slattery enjoys celebrity in prison until a dangerous visitor arrives.",
+    "poster": "assets/posters/all-hail-the-king.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "All Hail the King"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A Trevor Slattery coda; fun, but only loosely connected to later Shang-Chi material."
+  },
+  {
+    "id": "thor-the-dark-world",
+    "title": "Thor: The Dark World",
+    "type": "movie",
+    "year": 2013,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Infinity Stones",
+    "setting": "2013",
+    "status": "released",
+    "description": "Thor battles the Dark Elf Malekith as an ancient force threatens the Nine Realms.",
+    "poster": "assets/posters/thor-the-dark-world.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Thor: The Dark World"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Introduces the Aether/Reality Stone and Loki's sacrificial turn."
+  },
+  {
+    "id": "captain-america-the-winter-soldier",
+    "title": "Captain America: The Winter Soldier",
+    "type": "movie",
+    "year": 2014,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Infinity Stones",
+    "setting": "2014",
+    "status": "released",
+    "description": "Steve Rogers uncovers Hydra's infiltration of S.H.I.E.L.D. and confronts a ghost from his past.",
+    "poster": "assets/posters/captain-america-the-winter-soldier.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Captain America: The Winter Soldier"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "The Hydra reveal reshapes SHIELD and sets Bucky on his Winter Soldier arc."
+  },
+  {
+    "id": "guardians-of-the-galaxy",
+    "title": "Guardians of the Galaxy",
+    "type": "movie",
+    "year": 2014,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Infinity Stones",
+    "setting": "2014",
+    "status": "released",
+    "description": "Peter Quill and an unlikely crew of outlaws race to keep an Infinity Stone out of Ronan's hands.",
+    "poster": "assets/posters/guardians-of-the-galaxy.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Guardians of the Galaxy (film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Opens the cosmic MCU, introduces Thanos, and establishes the Guardians."
+  },
+  {
+    "id": "daredevil-s1",
+    "title": "Daredevil · Season 1",
+    "type": "series",
+    "year": 2015,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Defenders",
+    "setting": "2015",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Matt Murdock fights crime as Daredevil while Wilson Fisk tightens his grip on Hell's Kitchen.",
+    "poster": "assets/posters/daredevil-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel's Daredevil"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Street-level aftermath of the Battle of New York; introduces Wilson Fisk and Matt Murdock."
+  },
+  {
+    "id": "avengers-age-of-ultron",
+    "title": "Avengers: Age of Ultron",
+    "type": "movie",
+    "year": 2015,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Defenders",
+    "setting": "2015",
+    "status": "released",
+    "description": "The Avengers face Ultron, an AI determined to protect Earth by destroying humanity.",
+    "poster": "assets/posters/avengers-age-of-ultron.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Avengers: Age of Ultron"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Creates Vision, awakens Wanda, and triggers the Sokovia Accords fallout."
+  },
+  {
+    "id": "jessica-jones-s1",
+    "title": "Jessica Jones · Season 1",
+    "type": "series",
+    "year": 2015,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Defenders",
+    "setting": "2015",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "A private investigator with superhuman strength confronts the man who controlled her mind.",
+    "poster": "assets/posters/jessica-jones-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Jessica Jones"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "A grounded Defenders-corner story; useful for the street-level New York thread."
+  },
+  {
+    "id": "ant-man",
+    "title": "Ant-Man",
+    "type": "movie",
+    "year": 2015,
+    "saga": "Infinity Saga",
+    "phase": "Phase Two",
+    "era": "The Defenders",
+    "setting": "2015",
+    "status": "released",
+    "description": "Scott Lang dons a shrinking suit to pull off a heist that could save the world.",
+    "poster": "assets/posters/ant-man.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Ant-Man (film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Introduces Scott Lang, Hope van Dyne, and the Quantum Realm."
+  },
+  {
+    "id": "daredevil-s2",
+    "title": "Daredevil · Season 2",
+    "type": "series",
+    "year": 2016,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Defenders",
+    "setting": "2016",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Matt faces the Punisher and Elektra as Hell's Kitchen descends into war.",
+    "poster": "assets/posters/daredevil-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel's Daredevil"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Introduces the Punisher and Elektra while building toward The Defenders."
+  },
+  {
+    "id": "captain-america-civil-war",
+    "title": "Captain America: Civil War",
+    "type": "movie",
+    "year": 2016,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2016",
+    "status": "released",
+    "description": "The Avengers split over accountability after a disastrous mission, with Steve and Tony on opposite sides.",
+    "poster": "assets/posters/captain-america-civil-war.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Captain America: Civil War"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "The Avengers split and the Sokovia Accords directly shape the New Avengers era."
+  },
+  {
+    "id": "luke-cage-s1",
+    "title": "Luke Cage · Season 1",
+    "type": "series",
+    "year": 2016,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Defenders",
+    "setting": "2016",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "A bulletproof man in Harlem becomes a reluctant hero against a ruthless crime boss.",
+    "poster": "assets/posters/luke-cage-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Luke Cage"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Harlem's street-level corner of the MCU; part of the Defenders build."
+  },
+  {
+    "id": "doctor-strange",
+    "title": "Doctor Strange",
+    "type": "movie",
+    "year": 2016,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2016–2017",
+    "status": "released",
+    "description": "An arrogant surgeon learns the mystic arts and becomes the defender of Earth from otherworldly threats.",
+    "poster": "assets/posters/doctor-strange.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Doctor Strange (2016 film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Introduces magic, the Time Stone, and the multiverse machinery."
+  },
+  {
+    "id": "iron-fist-s1",
+    "title": "Iron Fist · Season 1",
+    "type": "series",
+    "year": 2017,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Defenders",
+    "setting": "2016",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Danny Rand returns to New York with the power of the Iron Fist to reclaim his family's company.",
+    "poster": "assets/posters/iron-fist-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Iron Fist"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "The final Defenders lead-in; largely optional unless following the street-level arc."
+  },
+  {
+    "id": "the-defenders",
+    "title": "The Defenders · Season 1",
+    "type": "series",
+    "year": 2017,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Defenders",
+    "setting": "2016",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Daredevil, Jessica Jones, Luke Cage and Iron Fist unite against the Hand.",
+    "poster": "assets/posters/the-defenders.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel's The Defenders"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Pays off the Netflix street-level team-up; not required for Doomsday."
+  },
+  {
+    "id": "guardians-of-the-galaxy-vol-2",
+    "title": "Guardians of the Galaxy Vol. 2",
+    "type": "movie",
+    "year": 2017,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Infinity Stones",
+    "setting": "2014",
+    "status": "released",
+    "description": "The Guardians meet Peter's mysterious father Ego while learning what family really means.",
+    "poster": "assets/posters/guardians-of-the-galaxy-vol-2.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Guardians of the Galaxy Vol. 2"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Family themes and Ravager lore; light on direct multiverse setup."
+  },
+  {
+    "id": "the-punisher-s1",
+    "title": "The Punisher · Season 1",
+    "type": "series",
+    "year": 2017,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2016–2017",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Frank Castle uncovers a conspiracy while hunting the people who destroyed his family.",
+    "poster": "assets/posters/the-punisher-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel's The Punisher"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Frank Castle's origin and the fallout from Daredevil Season 2."
+  },
+  {
+    "id": "spider-man-homecoming",
+    "title": "Spider-Man: Homecoming",
+    "type": "movie",
+    "year": 2017,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2016",
+    "status": "released",
+    "description": "Peter Parker balances high school with stopping the Vulture and proving himself an Avenger.",
+    "poster": "assets/posters/spider-man-homecoming.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: Homecoming"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Introduces Peter Parker, his high-school world, and Vulture."
+  },
+  {
+    "id": "jessica-jones-s2",
+    "title": "Jessica Jones · Season 2",
+    "type": "series",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2017",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Jessica investigates the experiments that gave her powers and the company behind them.",
+    "poster": "assets/posters/jessica-jones-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Jessica Jones"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A slower Defenders-era sequel; little direct relevance to the multiverse plot."
+  },
+  {
+    "id": "luke-cage-s2",
+    "title": "Luke Cage · Season 2",
+    "type": "series",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Luke's new fame brings new enemies as Harlem's criminal underworld shifts.",
+    "poster": "assets/posters/luke-cage-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Luke Cage"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "Harlem's power struggle continues; completionist street-level material."
+  },
+  {
+    "id": "black-panther",
+    "title": "Black Panther",
+    "type": "movie",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2016",
+    "status": "released",
+    "description": "T'Challa returns to Wakanda to take the throne and faces a challenger with a claim of his own.",
+    "poster": "assets/posters/black-panther.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Black Panther (film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Establishes Wakanda's politics and the Black Panther legacy before the Blip."
+  },
+  {
+    "id": "iron-fist-s2",
+    "title": "Iron Fist · Season 2",
+    "type": "series",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Danny faces the consequences of his powers as a new threat rises in New York.",
+    "poster": "assets/posters/iron-fist-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Iron Fist"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A Defenders-era sequel with minimal Doomsday connectivity."
+  },
+  {
+    "id": "daredevil-s3",
+    "title": "Daredevil · Season 3",
+    "type": "series",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Civil War Aftermath",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Matt returns from the brink to face Wilson Fisk's return as kingpin of New York.",
+    "poster": "assets/posters/daredevil-s3.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel's Daredevil"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Kingpin's return and Matt's recovery set up the later Born Again era."
+  },
+  {
+    "id": "ant-man-and-the-wasp",
+    "title": "Ant-Man and the Wasp",
+    "type": "movie",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Road to Infinity War",
+    "setting": "2018",
+    "status": "released",
+    "description": "Scott Lang teams with Hope van Dyne to rescue Janet from the Quantum Realm.",
+    "poster": "assets/posters/ant-man-and-the-wasp.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Ant-Man and the Wasp"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Expands the Quantum Realm and restores Janet van Dyne."
+  },
+  {
+    "id": "the-punisher-s2",
+    "title": "The Punisher · Season 2",
+    "type": "series",
+    "year": 2019,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Road to Infinity War",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Frank is pulled back into violence while protecting a young woman with a target on her back.",
+    "poster": "assets/posters/the-punisher-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel's The Punisher"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A self-contained Punisher chapter; useful only for completists."
+  },
+  {
+    "id": "jessica-jones-s3",
+    "title": "Jessica Jones · Season 3",
+    "type": "series",
+    "year": 2019,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Road to Infinity War",
+    "setting": "2019",
+    "status": "released",
+    "tag": "Netflix era",
+    "description": "Jessica hunts a serial killer while facing her own choices about being a hero.",
+    "poster": "assets/posters/jessica-jones-s3.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Jessica Jones"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "The final Netflix-season epilogue; not needed for the Doomsday thread."
+  },
+  {
+    "id": "thor-ragnarok",
+    "title": "Thor: Ragnarok",
+    "type": "movie",
+    "year": 2017,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Road to Infinity War",
+    "setting": "2017",
+    "status": "released",
+    "description": "Thor teams with Hulk and Valkyrie to stop Hela and the destruction of Asgard.",
+    "poster": "assets/posters/thor-ragnarok.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Thor: Ragnarok"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Destroys Asgard and sends Thor and Loki directly into Infinity War."
+  },
+  {
+    "id": "avengers-infinity-war",
+    "title": "Avengers: Infinity War",
+    "type": "movie",
+    "year": 2018,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Road to Infinity War",
+    "setting": "2018",
+    "status": "released",
+    "description": "The Avengers and Guardians unite to stop Thanos from collecting the Infinity Stones.",
+    "poster": "assets/posters/avengers-infinity-war.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Avengers: Infinity War"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the Snap and the Infinity Stone endgame begin."
+  },
+  {
+    "id": "captain-marvel",
+    "title": "Captain Marvel",
+    "type": "movie",
+    "year": 2019,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The 1990s",
+    "setting": "1995",
+    "status": "released",
+    "description": "Carol Danvers discovers her cosmic powers and her past while caught in a Kree-Skrull war in 1995.",
+    "poster": "assets/posters/captain-marvel.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Captain Marvel (film)"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Carol Danvers' origin and the Kree-Skrull war, both revisited later."
+  },
+  {
+    "id": "avengers-endgame",
+    "title": "Avengers: Endgame",
+    "type": "movie",
+    "year": 2019,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "The Road to Infinity War",
+    "setting": "2018–2023",
+    "status": "released",
+    "description": "The surviving Avengers travel through time to undo the Snap and face Thanos one last time.",
+    "poster": "assets/posters/avengers-endgame.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Avengers: Endgame"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the Blip, the time heist, and the Multiverse Saga's starting point."
+  },
+  {
+    "id": "spider-man-far-from-home",
+    "title": "Spider-Man: Far From Home",
+    "type": "movie",
+    "year": 2019,
+    "saga": "Infinity Saga",
+    "phase": "Phase Three",
+    "era": "Post-Blip",
+    "setting": "2024",
+    "status": "released",
+    "description": "Peter's European school trip becomes a test of trust against Mysterio.",
+    "poster": "assets/posters/spider-man-far-from-home.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: Far From Home"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Post-Blip Peter, Mysterio, and the identity reveal that leads into No Way Home."
+  },
+  {
+    "id": "black-widow",
+    "title": "Black Widow",
+    "type": "movie",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "The Civil War Aftermath",
+    "setting": "2016",
+    "status": "released",
+    "description": "Natasha Romanoff confronts the family and red-room past she left behind.",
+    "poster": "assets/posters/black-widow.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Black Widow (2021 film)"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Natasha's past and Yelena's introduction; direct setup for Thunderbolts."
+  },
+  {
+    "id": "loki-s1",
+    "title": "Loki · Season 1",
+    "type": "series",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "The Blip",
+    "setting": "Outside time",
+    "status": "released",
+    "tag": "TVA",
+    "description": "Loki is taken by the TVA and forced to help hunt a dangerous variant of himself.",
+    "poster": "assets/posters/loki-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Loki"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Sylvie shatters the Sacred Timeline and unleashes the multiverse."
+  },
+  {
+    "id": "shang-chi",
+    "title": "Shang-Chi and the Legend of the Ten Rings",
+    "type": "movie",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2024",
+    "status": "released",
+    "description": "Shang-Chi confronts his father's criminal empire and the power of the Ten Rings.",
+    "poster": "assets/posters/shang-chi.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Shang-Chi and the Legend of the Ten Rings"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the Ten Rings, Ta Lo, and the Avengers' new power network."
+  },
+  {
+    "id": "eternals",
+    "title": "Eternals",
+    "type": "movie",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2024",
+    "status": "released",
+    "description": "Immortal beings emerge from the shadows to protect humanity from the Deviants and a cosmic secret.",
+    "poster": "assets/posters/eternals.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Eternals (film)"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Celestial scale and cosmic history; relevant texture, but not a required Doomsday thread."
+  },
+  {
+    "id": "wandavision",
+    "title": "WandaVision · Season 1",
+    "type": "series",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "The Blip",
+    "setting": "2023",
+    "status": "released",
+    "description": "Wanda and Vision live an idyllic suburban sitcom life hiding a grief-stricken reality.",
+    "poster": "assets/posters/wandavision.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "WandaVision"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Wanda's grief, the Scarlet Witch, and the Darkhold lead into Multiverse of Madness."
+  },
+  {
+    "title": "Spider-Man",
+    "type": "movie",
+    "year": 2002,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2002",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Peter Parker becomes Spider-Man and faces the Green Goblin in Sam Raimi's original origin story.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man (2002 film)"
+    },
+    "id": "spider-man-2002",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Tobey Maguire's Peter Parker; his return gives No Way Home its emotional charge.",
+    "poster": "assets/posters/spider-man-2002.jpg"
+  },
+  {
+    "title": "Spider-Man 2",
+    "type": "movie",
+    "year": 2004,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2004",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Peter balances heroism and civilian life while Doctor Octopus threatens New York.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man 2"
+    },
+    "id": "spider-man-2",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "The definitive Raimi Spider-Man chapter and a key No Way Home reference point.",
+    "poster": "assets/posters/spider-man-2.jpg"
+  },
+  {
+    "title": "Spider-Man 3",
+    "type": "movie",
+    "year": 2007,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2005",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Peter faces the Sandman, Venom, and his own darker impulses in the Raimi trilogy's finale.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man 3"
+    },
+    "id": "spider-man-3",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Original-timeline closure for the Raimi Peter; uneven but useful context.",
+    "poster": "assets/posters/spider-man-3.jpg"
+  },
+  {
+    "title": "The Amazing Spider-Man",
+    "type": "movie",
+    "year": 2012,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2012",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Andrew Garfield's Peter Parker investigates his parents' past and the Lizard.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Amazing Spider-Man (film)"
+    },
+    "id": "the-amazing-spider-man",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Andrew Garfield's Peter Parker; essential context for his No Way Home return.",
+    "poster": "assets/posters/the-amazing-spider-man.jpg"
+  },
+  {
+    "title": "The Amazing Spider-Man 2",
+    "type": "movie",
+    "year": 2014,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2014",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Peter confronts Electro and the Green Goblin while Gwen Stacy's fate closes the Webb era.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Amazing Spider-Man 2"
+    },
+    "id": "the-amazing-spider-man-2",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Gwen Stacy's fate and the Webb-verse's bittersweet endpoint.",
+    "poster": "assets/posters/the-amazing-spider-man-2.jpg"
+  },
+  {
+    "title": "Venom",
+    "type": "movie",
+    "year": 2018,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Eddie Brock bonds with an alien symbiote and becomes the Lethal Protector.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Venom (2018 film)"
+    },
+    "id": "venom",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Eddie Brock and the symbiote's origin in Sony's separate universe.",
+    "poster": "assets/posters/venom.jpg"
+  },
+  {
+    "title": "Venom: Let There Be Carnage",
+    "type": "movie",
+    "year": 2021,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2019",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Eddie and Venom face Cletus Kasady and the symbiote Carnage.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Venom: Let There Be Carnage"
+    },
+    "id": "venom-let-there-be-carnage",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Its post-credits scene is the direct Eddie/Venom bridge into No Way Home.",
+    "poster": "assets/posters/venom-let-there-be-carnage.jpg"
+  },
+  {
+    "title": "Spider-Man: Into the Spider-Verse",
+    "type": "movie",
+    "animated": true,
+    "year": 2018,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Spider-Verse",
+    "description": "Miles Morales becomes Spider-Man as a dimension-spanning team of Spider-People assembles.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: Into the Spider-Verse"
+    },
+    "id": "spider-man-into-the-spider-verse",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "A separate animated Spider-Verse; brilliant multiverse context, not required for Doomsday.",
+    "poster": "assets/posters/spider-man-into-the-spider-verse.jpg"
+  },
+  {
+    "title": "Spider-Noir · Season 1",
+    "type": "series",
+    "year": 2026,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "1930s",
+    "status": "released",
+    "tag": "Sony series",
+    "description": "A 1930s noir detective story starring an aging, cynical Spider-Man.",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Spider-Noir"
+    },
+    "id": "spider-noir",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A period-noir Sony side story; completionist multiverse material.",
+    "poster": "assets/posters/spider-noir.jpg"
+  },
+  {
+    "title": "Madame Web",
+    "type": "movie",
+    "year": 2024,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2003",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Cassandra Webb gains clairvoyance and protects three future Spider-Women.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Madame Web (film)"
+    },
+    "id": "madame-web",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A standalone Sony origin with little connection to the main crossover.",
+    "poster": "assets/posters/madame-web.jpg"
+  },
+  {
+    "title": "Kraven the Hunter",
+    "type": "movie",
+    "year": 2024,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2024",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Sergei Kravinoff becomes a ruthless hunter and turns on his criminal father.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Kraven the Hunter (film)"
+    },
+    "id": "kraven-the-hunter",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A standalone Sony villain origin; not required for the Doomsday thread.",
+    "poster": "assets/posters/kraven-the-hunter.jpg"
+  },
+  {
+    "id": "spider-man-no-way-home",
+    "title": "Spider-Man: No Way Home",
+    "type": "movie",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2024",
+    "status": "released",
+    "description": "A spell gone wrong opens the multiverse and brings old enemies to Peter's world.",
+    "poster": "assets/posters/spider-man-no-way-home.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: No Way Home"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the multiverse crossover that joins three Spider-Man eras."
+  },
+  {
+    "title": "Venom: The Last Dance",
+    "type": "movie",
+    "year": 2024,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2019–2020",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "Eddie and Venom go on the run in a final road trip that closes their trilogy.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Venom: The Last Dance"
+    },
+    "id": "venom-the-last-dance",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Closes the Venom trilogy; useful for Eddie's side of the Sony universe.",
+    "poster": "assets/posters/venom-the-last-dance.jpg"
+  },
+  {
+    "title": "Spider-Man: Across the Spider-Verse",
+    "type": "movie",
+    "animated": true,
+    "year": 2023,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2023",
+    "status": "released",
+    "tag": "Spider-Verse",
+    "description": "Miles crosses the Spider-Verse and clashes with the Spider Society over canon events.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: Across the Spider-Verse"
+    },
+    "id": "spider-man-across-the-spider-verse",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Expands the animated Spider-Verse; watch after No Way Home, but not required.",
+    "poster": "assets/posters/spider-man-across-the-spider-verse.jpg"
+  },
+  {
+    "title": "Spider-Man: Beyond the Spider-Verse",
+    "type": "movie",
+    "animated": true,
+    "year": 2027,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2027",
+    "status": "upcoming",
+    "releaseNote": "June 18, 2027",
+    "tag": "Upcoming · Spider-Verse",
+    "description": "The animated Spider-Verse trilogy concludes Miles Morales' multiversal story.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: Beyond the Spider-Verse"
+    },
+    "id": "spider-man-beyond-the-spider-verse",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "The animated Spider-Verse finale; future-facing and separate from Doomsday.",
+    "poster": "assets/posters/spider-man-beyond-the-spider-verse.jpg"
+  },
+  {
+    "title": "Morbius",
+    "type": "movie",
+    "year": 2022,
+    "era": "Sony's Spider-Man Universe",
+    "setting": "2020",
+    "status": "released",
+    "tag": "Sony legacy",
+    "description": "A dying scientist becomes a living vampire after a desperate cure turns monstrous.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Morbius (film)"
+    },
+    "id": "morbius",
+    "phase": "Phase Four",
+    "universe": "sony",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A loosely connected Sony antihero film with a much-debated crossover tease.",
+    "poster": "assets/posters/morbius.jpg"
+  },
+  {
+    "title": "X-Men Origins: Wolverine",
+    "type": "movie",
+    "year": 2009,
+    "era": "Fox's X-Men Universe",
+    "setting": "1845–1979",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Logan's early life and Weapon X history, including the first big-screen Deadpool.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X-Men Origins: Wolverine"
+    },
+    "id": "x-men-origins-wolverine",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "Early Wolverine and Deadpool material; rough, but useful for legacy context.",
+    "poster": "assets/posters/x-men-origins-wolverine.jpg"
+  },
+  {
+    "title": "X-Men",
+    "type": "movie",
+    "year": 2000,
+    "era": "Fox's X-Men Universe",
+    "setting": "Early 2000s",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Professor X's X-Men and Magneto's Brotherhood clash over the future of mutantkind.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X-Men (film)"
+    },
+    "id": "x-men",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the mutant ensemble and Xavier's school enter the crossover.",
+    "poster": "assets/posters/x-men.jpg"
+  },
+  {
+    "title": "X2",
+    "type": "movie",
+    "year": 2003,
+    "era": "Fox's X-Men Universe",
+    "setting": "Early 2000s",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "The X-Men unite with Magneto against Stryker and the Weapon X program.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X2 (film)"
+    },
+    "id": "x2",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the strongest original-timeline X-Men chapter and Wolverine foundation.",
+    "poster": "assets/posters/x2.jpg"
+  },
+  {
+    "title": "X-Men: The Last Stand",
+    "type": "movie",
+    "year": 2006,
+    "era": "Fox's X-Men Universe",
+    "setting": "2006",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "A mutant cure divides the X-Men as Jean Grey's Dark Phoenix rises.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X-Men: The Last Stand"
+    },
+    "id": "x-men-the-last-stand",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "The original timeline's Dark Phoenix endpoint; informative, not mandatory.",
+    "poster": "assets/posters/x-men-the-last-stand.jpg"
+  },
+  {
+    "title": "The Wolverine",
+    "type": "movie",
+    "year": 2013,
+    "era": "Fox's X-Men Universe",
+    "setting": "2013",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Logan travels to Japan and confronts his mortality and his past.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Wolverine (film)"
+    },
+    "id": "the-wolverine",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Logan's post-Last Stand chapter and a bridge toward Days of Future Past.",
+    "poster": "assets/posters/the-wolverine.jpg"
+  },
+  {
+    "title": "X-Men: First Class",
+    "type": "movie",
+    "year": 2011,
+    "era": "Fox's X-Men Universe",
+    "setting": "1962",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Charles Xavier and Erik Lehnsherr forge the first X-Men during the Cuban Missile Crisis.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X-Men: First Class"
+    },
+    "id": "x-men-first-class",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "The Xavier/Magneto split and the revised timeline's foundation.",
+    "poster": "assets/posters/x-men-first-class.jpg"
+  },
+  {
+    "title": "X-Men: Days of Future Past",
+    "type": "movie",
+    "year": 2014,
+    "era": "Fox's X-Men Universe",
+    "setting": "1973 & 2023",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Wolverine travels into the past to prevent a Sentinel future and reset the timeline.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X-Men: Days of Future Past"
+    },
+    "id": "x-men-days-of-future-past",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Resets the X-Men timeline and links the original and prequel casts.",
+    "poster": "assets/posters/x-men-days-of-future-past.jpg"
+  },
+  {
+    "title": "X-Men: Apocalypse",
+    "type": "movie",
+    "year": 2016,
+    "era": "Fox's X-Men Universe",
+    "setting": "1983",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "The ancient mutant Apocalypse returns and the young X-Men must unite.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "X-Men: Apocalypse"
+    },
+    "id": "x-men-apocalypse",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "The 1980s X-Men team forms; useful background for the later mutant era.",
+    "poster": "assets/posters/x-men-apocalypse.jpg"
+  },
+  {
+    "title": "Dark Phoenix",
+    "type": "movie",
+    "year": 2019,
+    "era": "Fox's X-Men Universe",
+    "setting": "1992",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Jean Grey's cosmic transformation fractures the X-Men in the revised timeline.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Dark Phoenix (film)"
+    },
+    "id": "dark-phoenix",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A compromised sequel; completionist X-Men material.",
+    "poster": "assets/posters/dark-phoenix.jpg"
+  },
+  {
+    "title": "Logan",
+    "type": "movie",
+    "year": 2017,
+    "era": "Fox's X-Men Universe",
+    "setting": "2029",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "An aging Wolverine escorts Laura and confronts the end of the mutant era.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Logan (film)"
+    },
+    "id": "logan",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Old Man Logan's farewell and a direct emotional antecedent to Deadpool & Wolverine.",
+    "poster": "assets/posters/logan.jpg"
+  },
+  {
+    "title": "The New Mutants",
+    "type": "movie",
+    "year": 2020,
+    "era": "Fox's X-Men Universe",
+    "setting": "TBA",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Five young mutants are held in a secret facility and confront their powers.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The New Mutants (film)"
+    },
+    "id": "the-new-mutants",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A delayed standalone mutant horror film; little crossover weight.",
+    "poster": "assets/posters/the-new-mutants.jpg"
+  },
+  {
+    "title": "Deadpool",
+    "type": "movie",
+    "year": 2016,
+    "era": "Fox's X-Men Universe",
+    "setting": "2016",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Wade Wilson becomes the mercenary Deadpool and hunts the man who ruined his life.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Deadpool (film)"
+    },
+    "id": "deadpool",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Establishes Wade Wilson's voice, humor, and fourth-wall-breaking world.",
+    "poster": "assets/posters/deadpool.jpg"
+  },
+  {
+    "title": "Deadpool 2",
+    "type": "movie",
+    "year": 2018,
+    "era": "Fox's X-Men Universe",
+    "setting": "2018",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Deadpool forms X-Force and clashes with Cable over a young mutant's future.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Deadpool 2"
+    },
+    "id": "deadpool-2",
+    "phase": "Phase Four",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "important",
+    "relevanceNote": "Time travel, Cable, and X-Force; the clearest setup for Deadpool & Wolverine.",
+    "poster": "assets/posters/deadpool-2.jpg"
+  },
+  {
+    "id": "doctor-strange-multiverse-of-madness",
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "type": "movie",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Strange and America Chavez cross alternate realities while a corrupted Wanda hunts them.",
+    "poster": "assets/posters/doctor-strange-multiverse-of-madness.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Doctor Strange in the Multiverse of Madness"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Wanda's turn, the Illuminati, and the multiverse's rules collide."
+  },
+  {
+    "id": "what-if-s1",
+    "title": "What If...? · Season 1",
+    "type": "series",
+    "animated": true,
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "The Blip",
+    "setting": "Alternate realities",
+    "status": "released",
+    "tag": "Anthology",
+    "description": "The Watcher narrates alternate realities where the MCU's biggest moments take different turns.",
+    "poster": "assets/posters/what-if-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "What If...?"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "An alternate-universe anthology; useful multiverse texture, not required continuity."
+  },
+  {
+    "id": "thor-love-and-thunder",
+    "title": "Thor: Love and Thunder",
+    "type": "movie",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Thor reunites with Jane Foster as Gorr the God Butcher hunts the gods.",
+    "poster": "assets/posters/thor-love-and-thunder.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Thor: Love and Thunder"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Gorr and the gods; its end-credits tease is only loosely tied to Doomsday."
+  },
+  {
+    "id": "werewolf-by-night",
+    "title": "Werewolf by Night",
+    "type": "special",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "tag": "Special presentation",
+    "description": "A monster hunter is drawn into a secret ceremony where the prey is not what it seems.",
+    "poster": "assets/posters/werewolf-by-night.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Werewolf by Night (TV special)"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A monster-movie special with no direct Doomsday setup."
+  },
+  {
+    "id": "black-panther-wakanda-forever",
+    "title": "Black Panther: Wakanda Forever",
+    "type": "movie",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Wakanda grieves T'Challa while facing Namor and a war beneath the sea.",
+    "poster": "assets/posters/black-panther-wakanda-forever.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Black Panther: Wakanda Forever"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Wakanda's succession and Namor's world are central crossover material."
+  },
+  {
+    "id": "the-falcon-and-the-winter-soldier",
+    "title": "The Falcon and the Winter Soldier · Season 1",
+    "type": "series",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2024",
+    "status": "released",
+    "description": "Sam Wilson and Bucky Barnes wrestle with Captain America's legacy in a changed world.",
+    "poster": "assets/posters/the-falcon-and-the-winter-soldier.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "The Falcon and the Winter Soldier"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Sam becomes Captain America; the shield's legacy feeds Brave New World and Thunderbolts."
+  },
+  {
+    "id": "hawkeye",
+    "title": "Hawkeye · Season 1",
+    "type": "series",
+    "year": 2021,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2024",
+    "status": "released",
+    "description": "Clint Barton's holiday plans collide with Kate Bishop, the Ronin suit and a deadly conspiracy.",
+    "poster": "assets/posters/hawkeye.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Hawkeye"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Kate Bishop, Maya Lopez, and Kingpin join the street-level New York thread."
+  },
+  {
+    "id": "i-am-groot-s1",
+    "title": "I Am Groot · Season 1",
+    "type": "series",
+    "animated": true,
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "The Infinity Stones",
+    "setting": "2014",
+    "status": "released",
+    "tag": "Animated shorts",
+    "description": "Baby Groot gets into tiny, wordless adventures between the Guardians' missions.",
+    "poster": "assets/posters/i-am-groot-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "I Am Groot"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "Short, charming Groot vignettes with no crossover consequence."
+  },
+  {
+    "id": "i-am-groot-s2",
+    "title": "I Am Groot · Season 2",
+    "type": "series",
+    "animated": true,
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "The Infinity Stones",
+    "setting": "2014",
+    "status": "released",
+    "tag": "Animated shorts",
+    "description": "Baby Groot returns for another batch of short, mischievous adventures.",
+    "poster": "assets/posters/i-am-groot-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "I Am Groot"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "More short Groot vignettes; pure completionist viewing."
+  },
+  {
+    "id": "guardians-holiday-special",
+    "title": "The Guardians of the Galaxy Holiday Special",
+    "type": "special",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "tag": "Special presentation",
+    "description": "The Guardians give Peter Quill a Christmas to remember and welcome Mantis home.",
+    "poster": "assets/posters/guardians-holiday-special.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Guardians of the Galaxy Holiday Special"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A festive Guardians sidebar; not needed for the Doomsday plot."
+  },
+  {
+    "id": "moon-knight",
+    "title": "Moon Knight · Season 1",
+    "type": "series",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Marc Spector shares a body with a moon god's avatar and struggles to control his identity.",
+    "poster": "assets/posters/moon-knight.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Moon Knight"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A self-contained Khonshu mythos with no announced Doomsday connection."
+  },
+  {
+    "id": "ms-marvel",
+    "title": "Ms. Marvel · Season 1",
+    "type": "series",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Kamala Khan discovers a family heirloom and a cosmic power tied to her heritage.",
+    "poster": "assets/posters/ms-marvel.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Ms. Marvel"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Kamala's origin and the mutant reveal broaden the New Avengers roster."
+  },
+  {
+    "id": "she-hulk",
+    "title": "She-Hulk: Attorney at Law · Season 1",
+    "type": "series",
+    "year": 2022,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Four",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Jennifer Walters balances being a lawyer with being a superpowered Hulk.",
+    "poster": "assets/posters/she-hulk.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "She-Hulk: Attorney at Law"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A legal comedy with a Skaar reveal and a Daredevil cameo; low crossover pressure."
+  },
+  {
+    "id": "ant-man-and-the-wasp-quantumania",
+    "title": "Ant-Man and the Wasp: Quantumania",
+    "type": "movie",
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "2026",
+    "status": "released",
+    "description": "Scott and Cassie are pulled into the Quantum Realm and face Kang the Conqueror.",
+    "poster": "assets/posters/ant-man-and-the-wasp-quantumania.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Ant-Man and the Wasp: Quantumania"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Introduces Kang and the Quantum Realm's multiversal threat."
+  },
+  {
+    "id": "guardians-of-the-galaxy-vol-3",
+    "title": "Guardians of the Galaxy Vol. 3",
+    "type": "movie",
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "2026",
+    "status": "released",
+    "description": "The Guardians race to save Rocket while confronting the High Evolutionary and their own pasts.",
+    "poster": "assets/posters/guardians-of-the-galaxy-vol-3.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Guardians of the Galaxy Vol. 3"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Rocket's origin and the Guardians' farewell; a major Phase Five character chapter."
+  },
+  {
+    "id": "secret-invasion",
+    "title": "Secret Invasion · Season 1",
+    "type": "series",
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "2026",
+    "status": "released",
+    "description": "Nick Fury uncovers a Skrull plot to take over Earth from within.",
+    "poster": "assets/posters/secret-invasion.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Secret Invasion"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A Fury/Skrull conspiracy that has little direct payoff in the Doomsday build so far."
+  },
+  {
+    "id": "the-marvels",
+    "title": "The Marvels",
+    "type": "movie",
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "2026",
+    "status": "released",
+    "description": "Carol Danvers, Monica Rambeau and Kamala Khan become entangled by their powers.",
+    "poster": "assets/posters/the-marvels.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Marvels"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Monica's universe jump and the X-Men tease are key multiverse connective tissue."
+  },
+  {
+    "id": "loki-s2",
+    "title": "Loki · Season 2",
+    "type": "series",
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "Outside time",
+    "status": "released",
+    "tag": "TVA",
+    "description": "Loki and the TVA fight to save the branching timelines from collapsing.",
+    "poster": "assets/posters/loki-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Loki"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Loki becomes the multiverse's anchor and the TVA is remade."
+  },
+  {
+    "id": "what-if-s2",
+    "title": "What If...? · Seasons 2 & 3",
+    "type": "series",
+    "animated": true,
+    "year": 2023,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "2023–2024",
+    "status": "released",
+    "tag": "Animated anthology",
+    "description": "The final two animated seasons of alternate-universe stories, including the culmination of the Watcher's multiverse anthology.",
+    "poster": "assets/posters/what-if-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "What If...?"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "Both later What If seasons are an anthology sidebar; included for completeness."
+  },
+  {
+    "id": "captain-america-brave-new-world",
+    "title": "Captain America: Brave New World",
+    "type": "movie",
+    "year": 2025,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The New Avengers",
+    "setting": "2027",
+    "status": "released",
+    "description": "Sam Wilson takes on the mantle of Captain America and uncovers a conspiracy inside the White House.",
+    "poster": "assets/posters/captain-america-brave-new-world.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Captain America: Brave New World"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Sam's Captain America era and the Adamantium conflict."
+  },
+  {
+    "id": "echo",
+    "title": "Echo · Season 1",
+    "type": "series",
+    "year": 2024,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "Post-Blip",
+    "setting": "2025",
+    "status": "released",
+    "description": "Maya Lopez returns home to reconnect with her roots and defy Wilson Fisk.",
+    "poster": "assets/posters/echo.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Echo"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "Maya Lopez's street-level origin and Kingpin fallout; useful, not required."
+  },
+  {
+    "title": "Elektra",
+    "type": "movie",
+    "year": 2005,
+    "era": "Fox Legacy",
+    "setting": "2005",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Elektra becomes a guardian for a father and daughter targeted by the Hand.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Elektra (film)"
+    },
+    "id": "elektra",
+    "phase": "Phase Five",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "Elektra's solo film; her Deadpool & Wolverine return is the only major link.",
+    "poster": "assets/posters/elektra.jpg"
+  },
+  {
+    "title": "Fantastic Four",
+    "type": "movie",
+    "year": 2005,
+    "era": "Fox Legacy",
+    "setting": "2005",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "Four astronauts gain powers and become the Fantastic Four against Doctor Doom.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Fantastic Four (2005 film)"
+    },
+    "id": "fantastic-four-2005",
+    "phase": "Phase Five",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "The first Fox Fantastic Four; Chris Evans' Human Torch returns in Deadpool & Wolverine.",
+    "poster": "assets/posters/fantastic-four-2005.jpg"
+  },
+  {
+    "title": "Fantastic Four: Rise of the Silver Surfer",
+    "type": "movie",
+    "year": 2007,
+    "era": "Fox Legacy",
+    "setting": "2007",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "The Fantastic Four face the Silver Surfer and Galactus.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Fantastic Four: Rise of the Silver Surfer"
+    },
+    "id": "fantastic-four-rise-of-the-silver-surfer",
+    "phase": "Phase Five",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A sequel to the 2005 Fantastic Four; no direct Doomsday requirement.",
+    "poster": "assets/posters/fantastic-four-rise-of-the-silver-surfer.jpg"
+  },
+  {
+    "title": "Fantastic Four",
+    "type": "movie",
+    "year": 2015,
+    "era": "Fox Legacy",
+    "setting": "2015",
+    "status": "released",
+    "tag": "Fox legacy",
+    "description": "A darker, rebooted origin for Marvel's First Family.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Fantastic Four (2015 film)"
+    },
+    "id": "fantastic-four-2015",
+    "phase": "Phase Five",
+    "universe": "fox",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "The rebooted Fox Fantastic Four; a completionist legacy entry.",
+    "poster": "assets/posters/fantastic-four-2015.jpg"
+  },
+  {
+    "title": "Blade",
+    "type": "movie",
+    "year": 1998,
+    "era": "Blade Universe",
+    "setting": "1998",
+    "status": "released",
+    "tag": "Blade legacy",
+    "description": "The half-vampire Blade hunts the vampire underworld and its rising leader.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Blade (film)"
+    },
+    "id": "blade",
+    "phase": "Phase Five",
+    "universe": "blade",
+    "saga": "Legacy Universes",
+    "relevance": "context",
+    "relevanceNote": "Wesley Snipes' Blade returns in Deadpool & Wolverine; the solo film gives him context.",
+    "poster": "assets/posters/blade.jpg"
+  },
+  {
+    "title": "Blade II",
+    "type": "movie",
+    "year": 2002,
+    "era": "Blade Universe",
+    "setting": "2002",
+    "status": "released",
+    "tag": "Blade legacy",
+    "description": "Blade joins a vampire strike team against a new, evolved threat.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Blade II"
+    },
+    "id": "blade-ii",
+    "phase": "Phase Five",
+    "universe": "blade",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "A strong sequel, but not required for the Deadpool & Wolverine cameo.",
+    "poster": "assets/posters/blade-ii.jpg"
+  },
+  {
+    "title": "Blade: Trinity",
+    "type": "movie",
+    "year": 2004,
+    "era": "Blade Universe",
+    "setting": "2004",
+    "status": "released",
+    "tag": "Blade legacy",
+    "description": "Blade teams with the Nightstalkers against Dracula and the vampire establishment.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Blade: Trinity"
+    },
+    "id": "blade-trinity",
+    "phase": "Phase Five",
+    "universe": "blade",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "The final original Blade film; legacy completionist material.",
+    "poster": "assets/posters/blade-trinity.jpg"
+  },
+  {
+    "title": "Ghost Rider",
+    "type": "movie",
+    "year": 2007,
+    "era": "Ghost Rider Universe",
+    "setting": "2007",
+    "status": "released",
+    "tag": "Ghost Rider legacy",
+    "description": "Johnny Blaze becomes the Ghost Rider and faces Blackheart and Mephistopheles.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Ghost Rider (2007 film)"
+    },
+    "id": "ghost-rider",
+    "phase": "Phase Five",
+    "universe": "ghost-rider",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "Nic Cage's Ghost Rider; a legacy sidebar with no confirmed Doomsday role.",
+    "poster": "assets/posters/ghost-rider.jpg"
+  },
+  {
+    "title": "Ghost Rider: Spirit of Vengeance",
+    "type": "movie",
+    "year": 2011,
+    "era": "Ghost Rider Universe",
+    "setting": "2011",
+    "status": "released",
+    "tag": "Ghost Rider legacy",
+    "description": "Johnny Blaze fights to stop the devil's son from taking human form.",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Ghost Rider: Spirit of Vengeance"
+    },
+    "id": "ghost-rider-spirit-of-vengeance",
+    "phase": "Phase Five",
+    "universe": "ghost-rider",
+    "saga": "Legacy Universes",
+    "relevance": "optional",
+    "relevanceNote": "The Ghost Rider sequel; included for a complete legacy timeline.",
+    "poster": "assets/posters/ghost-rider-spirit-of-vengeance.jpg"
+  },
+  {
+    "id": "deadpool-and-wolverine",
+    "title": "Deadpool & Wolverine",
+    "type": "movie",
+    "year": 2024,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "Multiverse / TVA",
+    "status": "released",
+    "tag": "Multiverse",
+    "description": "Deadpool drags Wolverine across the multiverse to save his world from the TVA.",
+    "poster": "assets/posters/deadpool-and-wolverine.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Deadpool & Wolverine"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: the Fox legacy, TVA, and multiverse collide around Wade and Logan."
+  },
+  {
+    "id": "agatha-all-along",
+    "title": "Agatha All Along · Season 1",
+    "type": "series",
+    "year": 2024,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The Multiverse Saga",
+    "setting": "2026",
+    "status": "released",
+    "description": "Agatha Harkness walks a magical road with a new coven to regain what she lost.",
+    "poster": "assets/posters/agatha-all-along.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Agatha All Along"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Wanda's son and the Witches' Road keep the Scarlet Witch thread alive."
+  },
+  {
+    "id": "daredevil-born-again-s1",
+    "title": "Daredevil: Born Again · Season 1",
+    "type": "series",
+    "year": 2025,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The New Avengers",
+    "setting": "2027",
+    "status": "released",
+    "description": "Matt Murdock and Wilson Fisk return to New York on opposite sides of a changing city.",
+    "poster": "assets/posters/daredevil-born-again-s1.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Daredevil: Born Again"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Matt Murdock and Wilson Fisk return in the new street-level New York era."
+  },
+  {
+    "id": "thunderbolts",
+    "title": "Thunderbolts*",
+    "type": "movie",
+    "year": 2025,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Five",
+    "era": "The New Avengers",
+    "setting": "2027",
+    "status": "released",
+    "description": "A reluctant team of misfits and former villains find themselves working together.",
+    "poster": "assets/posters/thunderbolts.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Thunderbolts*"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Yelena, Bucky, and the New Avengers' uneasy team-up."
+  },
+  {
+    "id": "wonder-man",
+    "title": "Wonder Man · Season 1",
+    "type": "series",
+    "year": 2026,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "2026",
+    "status": "released",
+    "description": "Simon Williams navigates Hollywood, superpowers and a very complicated identity.",
+    "poster": "assets/posters/wonder-man.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Wonder Man"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A Hollywood satire introducing Simon Williams; not yet a core Doomsday thread."
+  },
+  {
+    "id": "eyes-of-wakanda",
+    "title": "Eyes of Wakanda",
+    "type": "series",
+    "animated": true,
+    "year": 2025,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "Ancient History",
+    "setting": "1260 BC – 1896",
+    "status": "released",
+    "tag": "Animated anthology",
+    "description": "Animated anthology tracing Wakandan warriors across centuries as they guard the nation's vibranium.",
+    "poster": "assets/posters/eyes-of-wakanda.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Eyes of Wakanda"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "An animated Wakandan anthology; historical texture, not required continuity."
+  },
+  {
+    "id": "marvel-zombies",
+    "title": "Marvel Zombies · Season 1",
+    "type": "series",
+    "animated": true,
+    "year": 2025,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The Blip",
+    "setting": "Alternate reality",
+    "status": "released",
+    "tag": "Alternate reality",
+    "description": "An animated branch where a zombie plague turns Earth's heroes into the undead.",
+    "poster": "assets/posters/marvel-zombies.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Marvel Zombies"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "An animated alternate-universe horror story; completionist multiverse material."
+  },
+  {
+    "id": "daredevil-born-again-s2",
+    "title": "Daredevil: Born Again · Season 2",
+    "type": "series",
+    "year": 2026,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "2027",
+    "status": "released",
+    "description": "Matt and Fisk's war for New York escalates as old enemies return.",
+    "poster": "assets/posters/daredevil-born-again-s2.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "Daredevil: Born Again"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Continues Matt and Fisk's New York war; useful for the street-level corner."
+  },
+  {
+    "id": "fantastic-four-first-steps",
+    "title": "The Fantastic Four: First Steps",
+    "type": "movie",
+    "year": 2025,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "Alternate 1960s",
+    "status": "released",
+    "tag": "Alternate universe",
+    "description": "Marvel's First Family faces Galactus in a retro-futuristic alternate 1960s.",
+    "poster": "assets/posters/fantastic-four-first-steps.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "The Fantastic Four: First Steps"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "Source red marker: Marvel's First Family enters the main multiverse era."
+  },
+  {
+    "id": "the-punisher-one-last-kill",
+    "title": "The Punisher: One Last Kill",
+    "type": "special",
+    "year": 2026,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "2027",
+    "status": "released",
+    "tag": "Special presentation",
+    "description": "Frank Castle is drawn back into the fight for one final, personal mission.",
+    "poster": "assets/posters/the-punisher-one-last-kill.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "The Punisher: One Last Kill"
+    },
+    "universe": "mcu",
+    "relevance": "optional",
+    "relevanceNote": "A Frank Castle special; completionist street-level material."
+  },
+  {
+    "id": "spider-man-brand-new-day",
+    "title": "Spider-Man: Brand New Day",
+    "type": "movie",
+    "year": 2026,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "2028",
+    "status": "released",
+    "tag": "Sony co-production",
+    "description": "Peter Parker starts over in a world that no longer remembers him.",
+    "poster": "assets/posters/spider-man-brand-new-day.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Spider-Man: Brand New Day"
+    },
+    "universe": "mcu",
+    "relevance": "important",
+    "relevanceNote": "Peter's post-No Way Home restart is a major thread in the Doomsday build."
+  },
+  {
+    "id": "visionquest",
+    "title": "VisionQuest · Season 1",
+    "type": "series",
+    "year": 2026,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "2025–2026",
+    "status": "released",
+    "description": "Vision searches for meaning and a new purpose after the events of WandaVision.",
+    "poster": "assets/posters/visionquest.jpg",
+    "posterSource": {
+      "kind": "tvmaze",
+      "query": "VisionQuest"
+    },
+    "universe": "mcu",
+    "relevance": "context",
+    "relevanceNote": "Vision's next chapter follows WandaVision and keeps the synthezoid thread alive."
+  },
+  {
+    "id": "avengers-doomsday",
+    "title": "Avengers: Doomsday",
+    "type": "movie",
+    "year": 2026,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "TBA",
+    "status": "upcoming",
+    "releaseNote": "December 18, 2026",
+    "tag": "Upcoming",
+    "description": "Earth's heroes face Doctor Doom as the multiverse threatens to collide.",
+    "poster": "assets/posters/avengers-doomsday.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Avengers: Doomsday"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "The destination: heroes from every corner of the multiverse face Doctor Doom."
+  },
+  {
+    "id": "avengers-secret-wars",
+    "title": "Avengers: Secret Wars",
+    "type": "movie",
+    "year": 2027,
+    "saga": "Multiverse Saga",
+    "phase": "Phase Six",
+    "era": "The New Avengers",
+    "setting": "TBA",
+    "status": "upcoming",
+    "releaseNote": "December 17, 2027",
+    "tag": "Upcoming",
+    "description": "The Multiverse Saga reaches its climactic battle for the fate of every reality.",
+    "poster": "assets/posters/avengers-secret-wars.jpg",
+    "posterSource": {
+      "kind": "wiki",
+      "page": "Avengers: Secret Wars"
+    },
+    "universe": "mcu",
+    "relevance": "essential",
+    "relevanceNote": "The Multiverse Saga's finale and the reason this timeline exists."
+  }
+];
+
+const MCU_TYPE_LABELS = {
+  movie: "Film",
+  series: "Series",
+  special: "Special",
+  "one-shot": "One-Shot"
+};
+
+const MCU_TYPE_ORDER = ["movie", "series", "special", "one-shot"];
