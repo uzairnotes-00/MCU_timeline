@@ -270,6 +270,16 @@ button:disabled {
   letter-spacing: 0.08em;
 }
 
+.progress-time {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
 .dock {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom));

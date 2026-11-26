@@ -78,14 +78,15 @@ class Camera {
     };
   }
 
-  fit(bounds, padding = 170, maxZoom = 1, immediate = false) {
+  fit(bounds, padding = 170, maxZoom = 1, immediate = false, offsetX = 0) {
     const width = Math.max(1, bounds.maxX - bounds.minX);
     const height = Math.max(1, bounds.maxY - bounds.minY);
-    const availableWidth = Math.max(220, this.width - padding * 2);
+    const panelGutter = Math.abs(offsetX) * 2;
+    const availableWidth = Math.max(220, this.width - padding * 2 - panelGutter);
     const availableHeight = Math.max(220, this.height - padding * 2);
     const computedZoom = Math.min(availableWidth / width, availableHeight / height, maxZoom);
     const zoom = AppUtils.clamp(computedZoom, this.minZoom, this.maxZoom);
-    const centerX = bounds.minX + width / 2;
+    const centerX = bounds.minX + width / 2 + offsetX / zoom;
     const centerY = bounds.minY + height / 2;
     this.focusOn(centerX, centerY, zoom, immediate);
   }

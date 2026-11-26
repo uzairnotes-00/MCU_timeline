@@ -88,6 +88,33 @@ const AppUtils = {
     return String(year);
   },
 
+  formatDuration(minutes) {
+    const total = Math.round(Number(minutes));
+    if (!Number.isFinite(total) || total <= 0) {
+      return "";
+    }
+    const hours = Math.floor(total / 60);
+    const remainder = total % 60;
+    if (hours === 0) {
+      return `${remainder}m`;
+    }
+    if (remainder === 0) {
+      return `${hours}h`;
+    }
+    return `${hours}h ${remainder}m`;
+  },
+
+  runtimeLabel(item) {
+    if (!item || !item.runtime) {
+      return "";
+    }
+    const duration = AppUtils.formatDuration(item.runtime);
+    if (item.type === "series" && item.episodeCount) {
+      return `${item.episodeCount} ${AppUtils.pluralize(item.episodeCount, "episode", "episodes")} &middot; ${duration}`;
+    }
+    return duration;
+  },
+
   pluralize(count, singular, plural) {
     return count === 1 ? singular : plural;
   },

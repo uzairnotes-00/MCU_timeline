@@ -2185,7 +2185,7 @@ const MCU_TIMELINE = [
     "description": "Elektra becomes a guardian for a father and daughter targeted by the Hand.",
     "posterSource": {
       "kind": "wiki",
-      "page": "Elektra (film)"
+      "page": "Elektra (2005 film)"
     },
     "id": "elektra",
     "phase": "Phase Five",
@@ -2269,7 +2269,7 @@ const MCU_TIMELINE = [
     "description": "The half-vampire Blade hunts the vampire underworld and its rising leader.",
     "posterSource": {
       "kind": "wiki",
-      "page": "Blade (film)"
+      "page": "Blade (1998 film)"
     },
     "id": "blade",
     "phase": "Phase Five",
@@ -2656,6 +2656,491 @@ const MCU_TIMELINE = [
     "relevanceNote": "The Multiverse Saga's finale and the reason this timeline exists."
   }
 ];
+
+const MCU_RUNTIME_DATA = {
+  "iron-man": {
+    "runtime": 126,
+    "episodeCount": 1
+  },
+  "the-incredible-hulk": {
+    "runtime": 112,
+    "episodeCount": 1
+  },
+  "iron-man-2": {
+    "runtime": 125,
+    "episodeCount": 1
+  },
+  "a-funny-thing-happened": {
+    "runtime": 4,
+    "episodeCount": 1
+  },
+  "thor": {
+    "runtime": 114,
+    "episodeCount": 1
+  },
+  "captain-america-the-first-avenger": {
+    "runtime": 124,
+    "episodeCount": 1
+  },
+  "agent-carter-one-shot": {
+    "runtime": 15,
+    "episodeCount": 1
+  },
+  "the-consultant": {
+    "runtime": 4,
+    "episodeCount": 1
+  },
+  "the-avengers": {
+    "runtime": 143,
+    "episodeCount": 1
+  },
+  "item-47": {
+    "runtime": 12,
+    "episodeCount": 1
+  },
+  "iron-man-3": {
+    "runtime": 130,
+    "episodeCount": 1
+  },
+  "all-hail-the-king": {
+    "runtime": 14,
+    "episodeCount": 1
+  },
+  "thor-the-dark-world": {
+    "runtime": 112,
+    "episodeCount": 1
+  },
+  "captain-america-the-winter-soldier": {
+    "runtime": 136,
+    "episodeCount": 1
+  },
+  "guardians-of-the-galaxy": {
+    "runtime": 122,
+    "episodeCount": 1
+  },
+  "avengers-age-of-ultron": {
+    "runtime": 141,
+    "episodeCount": 1
+  },
+  "ant-man": {
+    "runtime": 117,
+    "episodeCount": 1
+  },
+  "captain-america-civil-war": {
+    "runtime": 147,
+    "episodeCount": 1
+  },
+  "doctor-strange": {
+    "runtime": 115,
+    "episodeCount": 1
+  },
+  "guardians-of-the-galaxy-vol-2": {
+    "runtime": 136,
+    "episodeCount": 1
+  },
+  "spider-man-homecoming": {
+    "runtime": 133,
+    "episodeCount": 1
+  },
+  "black-panther": {
+    "runtime": 134,
+    "episodeCount": 1
+  },
+  "ant-man-and-the-wasp": {
+    "runtime": 118,
+    "episodeCount": 1
+  },
+  "thor-ragnarok": {
+    "runtime": 130,
+    "episodeCount": 1
+  },
+  "avengers-infinity-war": {
+    "runtime": 149,
+    "episodeCount": 1
+  },
+  "captain-marvel": {
+    "runtime": 124,
+    "episodeCount": 1
+  },
+  "avengers-endgame": {
+    "runtime": 181,
+    "episodeCount": 1
+  },
+  "spider-man-far-from-home": {
+    "runtime": 129,
+    "episodeCount": 1
+  },
+  "black-widow": {
+    "runtime": 134,
+    "episodeCount": 1
+  },
+  "shang-chi": {
+    "runtime": 132,
+    "episodeCount": 1
+  },
+  "eternals": {
+    "runtime": 156,
+    "episodeCount": 1
+  },
+  "spider-man-2002": {
+    "runtime": 121,
+    "episodeCount": 1
+  },
+  "spider-man-2": {
+    "runtime": 127,
+    "episodeCount": 1
+  },
+  "spider-man-3": {
+    "runtime": 139,
+    "episodeCount": 1
+  },
+  "the-amazing-spider-man": {
+    "runtime": 136,
+    "episodeCount": 1
+  },
+  "the-amazing-spider-man-2": {
+    "runtime": 142,
+    "episodeCount": 1
+  },
+  "venom": {
+    "runtime": 112,
+    "episodeCount": 1
+  },
+  "venom-let-there-be-carnage": {
+    "runtime": 97,
+    "episodeCount": 1
+  },
+  "spider-man-into-the-spider-verse": {
+    "runtime": 117,
+    "episodeCount": 1
+  },
+  "madame-web": {
+    "runtime": 116,
+    "episodeCount": 1
+  },
+  "kraven-the-hunter": {
+    "runtime": 127,
+    "episodeCount": 1
+  },
+  "spider-man-no-way-home": {
+    "runtime": 148,
+    "episodeCount": 1
+  },
+  "venom-the-last-dance": {
+    "runtime": 109,
+    "episodeCount": 1
+  },
+  "spider-man-across-the-spider-verse": {
+    "runtime": 140,
+    "episodeCount": 1
+  },
+  "spider-man-beyond-the-spider-verse": {
+    "runtime": null,
+    "episodeCount": 1
+  },
+  "morbius": {
+    "runtime": 104,
+    "episodeCount": 1
+  },
+  "x-men-origins-wolverine": {
+    "runtime": 107,
+    "episodeCount": 1
+  },
+  "x-men": {
+    "runtime": 104,
+    "episodeCount": 1
+  },
+  "x2": {
+    "runtime": 133,
+    "episodeCount": 1
+  },
+  "x-men-the-last-stand": {
+    "runtime": 104,
+    "episodeCount": 1
+  },
+  "the-wolverine": {
+    "runtime": 126,
+    "episodeCount": 1
+  },
+  "x-men-first-class": {
+    "runtime": 132,
+    "episodeCount": 1
+  },
+  "x-men-days-of-future-past": {
+    "runtime": 131,
+    "episodeCount": 1
+  },
+  "x-men-apocalypse": {
+    "runtime": 144,
+    "episodeCount": 1
+  },
+  "dark-phoenix": {
+    "runtime": 114,
+    "episodeCount": 1
+  },
+  "logan": {
+    "runtime": 137,
+    "episodeCount": 1
+  },
+  "the-new-mutants": {
+    "runtime": 94,
+    "episodeCount": 1
+  },
+  "deadpool": {
+    "runtime": 108,
+    "episodeCount": 1
+  },
+  "deadpool-2": {
+    "runtime": 119,
+    "episodeCount": 1
+  },
+  "doctor-strange-multiverse-of-madness": {
+    "runtime": 126,
+    "episodeCount": 1
+  },
+  "thor-love-and-thunder": {
+    "runtime": 119,
+    "episodeCount": 1
+  },
+  "werewolf-by-night": {
+    "runtime": 53,
+    "episodeCount": 1
+  },
+  "black-panther-wakanda-forever": {
+    "runtime": 161,
+    "episodeCount": 1
+  },
+  "guardians-holiday-special": {
+    "runtime": 42,
+    "episodeCount": 1
+  },
+  "ant-man-and-the-wasp-quantumania": {
+    "runtime": 124,
+    "episodeCount": 1
+  },
+  "guardians-of-the-galaxy-vol-3": {
+    "runtime": 150,
+    "episodeCount": 1
+  },
+  "the-marvels": {
+    "runtime": 105,
+    "episodeCount": 1
+  },
+  "captain-america-brave-new-world": {
+    "runtime": 118,
+    "episodeCount": 1
+  },
+  "elektra": {
+    "runtime": 97,
+    "episodeCount": 1
+  },
+  "fantastic-four-2005": {
+    "runtime": 106,
+    "episodeCount": 1
+  },
+  "fantastic-four-rise-of-the-silver-surfer": {
+    "runtime": 92,
+    "episodeCount": 1
+  },
+  "fantastic-four-2015": {
+    "runtime": 100,
+    "episodeCount": 1
+  },
+  "blade": {
+    "runtime": 120,
+    "episodeCount": 1
+  },
+  "blade-ii": {
+    "runtime": 117,
+    "episodeCount": 1
+  },
+  "blade-trinity": {
+    "runtime": 113,
+    "episodeCount": 1
+  },
+  "ghost-rider": {
+    "runtime": 110,
+    "episodeCount": 1
+  },
+  "ghost-rider-spirit-of-vengeance": {
+    "runtime": 95,
+    "episodeCount": 1
+  },
+  "deadpool-and-wolverine": {
+    "runtime": 128,
+    "episodeCount": 1
+  },
+  "thunderbolts": {
+    "runtime": 127,
+    "episodeCount": 1
+  },
+  "fantastic-four-first-steps": {
+    "runtime": 114,
+    "episodeCount": 1
+  },
+  "the-punisher-one-last-kill": {
+    "runtime": 51,
+    "episodeCount": 1
+  },
+  "spider-man-brand-new-day": {
+    "runtime": 145,
+    "episodeCount": 1
+  },
+  "avengers-doomsday": {
+    "runtime": null,
+    "episodeCount": 1
+  },
+  "avengers-secret-wars": {
+    "runtime": null,
+    "episodeCount": 1
+  },
+  "daredevil-s1": {
+    "runtime": 780,
+    "episodeCount": 13
+  },
+  "jessica-jones-s1": {
+    "runtime": 772,
+    "episodeCount": 13
+  },
+  "daredevil-s2": {
+    "runtime": 711,
+    "episodeCount": 13
+  },
+  "luke-cage-s1": {
+    "runtime": 756,
+    "episodeCount": 13
+  },
+  "iron-fist-s1": {
+    "runtime": 718,
+    "episodeCount": 13
+  },
+  "the-defenders": {
+    "runtime": 401,
+    "episodeCount": 8
+  },
+  "the-punisher-s1": {
+    "runtime": 723,
+    "episodeCount": 13
+  },
+  "jessica-jones-s2": {
+    "runtime": 673,
+    "episodeCount": 13
+  },
+  "luke-cage-s2": {
+    "runtime": 764,
+    "episodeCount": 13
+  },
+  "iron-fist-s2": {
+    "runtime": 526,
+    "episodeCount": 10
+  },
+  "daredevil-s3": {
+    "runtime": 669,
+    "episodeCount": 13
+  },
+  "the-punisher-s2": {
+    "runtime": 690,
+    "episodeCount": 13
+  },
+  "jessica-jones-s3": {
+    "runtime": 660,
+    "episodeCount": 13
+  },
+  "loki-s1": {
+    "runtime": 285,
+    "episodeCount": 6
+  },
+  "wandavision": {
+    "runtime": 321,
+    "episodeCount": 9
+  },
+  "spider-noir": {
+    "runtime": 370,
+    "episodeCount": 8
+  },
+  "what-if-s1": {
+    "runtime": 294,
+    "episodeCount": 9
+  },
+  "the-falcon-and-the-winter-soldier": {
+    "runtime": 302,
+    "episodeCount": 6
+  },
+  "hawkeye": {
+    "runtime": 288,
+    "episodeCount": 6
+  },
+  "i-am-groot-s1": {
+    "runtime": 20,
+    "episodeCount": 5
+  },
+  "i-am-groot-s2": {
+    "runtime": 23,
+    "episodeCount": 5
+  },
+  "moon-knight": {
+    "runtime": 298,
+    "episodeCount": 6
+  },
+  "ms-marvel": {
+    "runtime": 275,
+    "episodeCount": 6
+  },
+  "she-hulk": {
+    "runtime": 296,
+    "episodeCount": 9
+  },
+  "secret-invasion": {
+    "runtime": 264,
+    "episodeCount": 6
+  },
+  "loki-s2": {
+    "runtime": 309,
+    "episodeCount": 6
+  },
+  "what-if-s2": {
+    "runtime": 506,
+    "episodeCount": 17,
+    "note": "Seasons 2 & 3 combined"
+  },
+  "echo": {
+    "runtime": 203,
+    "episodeCount": 5
+  },
+  "agatha-all-along": {
+    "runtime": 359,
+    "episodeCount": 9
+  },
+  "daredevil-born-again-s1": {
+    "runtime": 429,
+    "episodeCount": 9
+  },
+  "wonder-man": {
+    "runtime": 265,
+    "episodeCount": 8
+  },
+  "eyes-of-wakanda": {
+    "runtime": 121,
+    "episodeCount": 4
+  },
+  "marvel-zombies": {
+    "runtime": 133,
+    "episodeCount": 4
+  },
+  "daredevil-born-again-s2": {
+    "runtime": 389,
+    "episodeCount": 8
+  },
+  "visionquest": {
+    "runtime": 411,
+    "episodeCount": 8
+  }
+};
+
+MCU_TIMELINE.forEach((item) => {
+  const r = MCU_RUNTIME_DATA[item.id];
+  if (r) Object.assign(item, r);
+});
 
 const MCU_TYPE_LABELS = {
   movie: "Film",

@@ -11,6 +11,7 @@ class TimelineApp {
       progressCount: document.getElementById("progress-count"),
       progressTrack: document.getElementById("progress-track"),
       progressPercent: document.getElementById("progress-percent"),
+      progressTime: document.getElementById("progress-time"),
       dock: document.getElementById("dock"),
       btnReset: document.getElementById("btn-reset"),
       btnOverview: document.getElementById("btn-overview"),
@@ -232,7 +233,7 @@ class TimelineApp {
       } else {
         this.filters.types.add(type);
       }
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     });
 
     this.el.phaseChips.addEventListener("click", (event) => {
@@ -241,7 +242,7 @@ class TimelineApp {
         return;
       }
       this.toggleFilterValue(this.filters.phases, chip.dataset.phase, "all");
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     });
 
     this.el.universeChips.addEventListener("click", (event) => {
@@ -250,7 +251,7 @@ class TimelineApp {
         return;
       }
       this.toggleFilterValue(this.filters.universes, chip.dataset.universe, "all");
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     });
 
     this.el.relevanceChips.addEventListener("click", (event) => {
@@ -259,7 +260,7 @@ class TimelineApp {
         return;
       }
       this.toggleFilterValue(this.filters.relevance, chip.dataset.relevance, "all");
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     });
 
     this.el.filterBridges.addEventListener("change", () => {
@@ -268,12 +269,12 @@ class TimelineApp {
 
     this.el.filterUnwatched.addEventListener("change", () => {
       this.filters.unwatchedOnly = this.el.filterUnwatched.checked;
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     });
 
     this.el.filterClear.addEventListener("click", () => {
       this.resetFilters(false);
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     });
 
     this.el.panelBody.addEventListener("click", (event) => {
@@ -513,13 +514,31 @@ class TimelineApp {
     });
   }
 
+  runtimeMinutes(ids) {
+    let total = 0;
+    ids.forEach((id) => {
+      const item = this.model.get(id);
+      if (item && item.status === "released" && item.runtime) {
+        total += item.runtime;
+      }
+    });
+    return total;
+  }
+
   updateProgress() {
     const total = this.model.items.length;
     const count = this.watched.size;
     const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+    const released = this.model.items.filter((item) => item.status === "released");
+    const releasedRuntime = this.runtimeMinutes(released.map((item) => item.id));
+    const watchedRuntime = this.runtimeMinutes(this.watched);
+    const remainingRuntime = Math.max(0, releasedRuntime - watchedRuntime);
 
     this.el.progressCount.textContent = `${count} / ${total}`;
     this.el.progressPercent.textContent = `${percent}% complete`;
+    this.el.progressTime.textContent = remainingRuntime > 0
+      ? `${AppUtils.formatDuration(remainingRuntime)} left`
+      : "All watched";
     this.el.progressTrack.max = total;
     this.el.progressTrack.value = count;
 
@@ -531,10 +550,14 @@ class TimelineApp {
   applyFilters(options = {}) {
     const total = this.model.items.length;
     const count = this.model.applyFilters(this.filters, this.watched);
+    const visibleRuntime = this.runtimeMinutes(this.model.visibleIds);
+    const runtimeSuffix = visibleRuntime > 0
+      ? ` \u00b7 ${AppUtils.formatDuration(visibleRuntime)}`
+      : "";
 
     this.el.visibleCount.textContent = count === total
-      ? `${total} titles`
-      : `${count} of ${total} titles`;
+      ? `${total} titles${runtimeSuffix}`
+      : `${count} of ${total} titles${runtimeSuffix}`;
 
     this.updateFilterControls();
 
@@ -544,6 +567,10 @@ class TimelineApp {
 
     if (this.hoveredId && !this.model.visibleIds.has(this.hoveredId)) {
       this.clearHover();
+    }
+
+    if (options.fitView) {
+      this.fitVisible();
     }
 
     if (count === 0 && !options.silent) {
@@ -598,7 +625,7 @@ class TimelineApp {
     this.filters.unwatchedOnly = false;
     this.updateFilterControls();
     if (applyNow) {
-      this.applyFilters();
+      this.applyFilters({ fitView: true });
     }
   }
 
@@ -836,6 +863,7 @@ class TimelineApp {
         ? "TVmaze"
         : "Marvel Database";
     const release = upcoming && item.releaseNote ? item.releaseNote : item.year;
+    const runtime = upcoming ? "TBA" : AppUtils.runtimeLabel(item) || "TBA";
     const watchText = upcoming
       ? "Not released yet"
       : watched
@@ -873,6 +901,7 @@ class TimelineApp {
           <dl class="fact-list">
             <div><dt>Universe</dt><dd>${AppUtils.escapeHTML(universe.label)}</dd></div>
             <div><dt>Released</dt><dd>${AppUtils.escapeHTML(String(release))}</dd></div>
+            <div><dt>Runtime</dt><dd>${runtime}</dd></div>
             <div><dt>Set in</dt><dd>${AppUtils.escapeHTML(item.setting)}</dd></div>
             <div><dt>Status</dt><dd>${upcoming ? "Upcoming" : "Released"}</dd></div>
           </dl>
@@ -1012,6 +1041,30 @@ class TimelineApp {
     const bounds = this.model.visibleBounds();
     this.camera.fit(bounds, 190, 1, this.reducedMotion);
     this.el.canvas.focus({ preventScroll: true });
+  }
+
+  fitVisible(immediate = this.reducedMotion) {
+    const bounds = this.model.visibleBounds();
+    this.camera.fit(bounds, 190, 1, immediate, this.rightPanelOffset());
+  }
+
+  rightPanelOffset() {
+    if (window.innerWidth <= 980) {
+      return 0;
+    }
+
+    const panel = !this.el.toolbar.classList.contains("hidden")
+      ? this.el.toolbar
+      : !this.el.infoPanel.classList.contains("hidden")
+        ? this.el.infoPanel
+        : null;
+
+    if (!panel) {
+      return 0;
+    }
+
+    const rect = panel.getBoundingClientRect();
+    return rect.width > 0 ? (rect.width + 24) / 2 : 0;
   }
 
   nextUnwatched() {
@@ -1359,6 +1412,7 @@ class TimelineApp {
 
     const relevance = AppUtils.relevanceMeta(item.relevance);
     const universe = AppUtils.universeMeta(item.universe);
+    const runtime = AppUtils.runtimeLabel(item);
     const posterSource = item.posterSource && item.posterSource.kind === "wiki"
       ? "Wikipedia"
       : "TVmaze";
@@ -1371,6 +1425,7 @@ class TimelineApp {
         <span class="hover-phase">${AppUtils.escapeHTML(item.phase)}</span>
         <strong>${AppUtils.escapeHTML(item.title)}</strong>
         <span>${item.year} &middot; ${AppUtils.escapeHTML(AppUtils.typeLabel(item.type))}</span>
+        ${runtime ? `<span>${runtime}</span>` : ""}
         <span>${AppUtils.escapeHTML(universe.short)} &middot; ${AppUtils.escapeHTML(relevance.label)}</span>
       </div>
       <span class="hover-source">Poster via ${posterSource}</span>
