@@ -52,6 +52,138 @@
   --phase-glow: rgba(168, 208, 106, 0.18);
 }
 
+.section-xmen-part-1 {
+  --phase-a: #b8c65a;
+  --phase-b: #3c4718;
+  --phase-glow: rgba(184, 198, 90, 0.18);
+}
+
+.section-spider-man-raimi {
+  --phase-a: #e0524f;
+  --phase-b: #4b1212;
+  --phase-glow: rgba(224, 82, 79, 0.18);
+}
+
+.section-daredevil-fox {
+  --phase-a: #d06a45;
+  --phase-b: #3c1a10;
+  --phase-glow: rgba(208, 106, 69, 0.18);
+}
+
+.section-fantastic-four-fox {
+  --phase-a: #5d9bd6;
+  --phase-b: #15304a;
+  --phase-glow: rgba(93, 155, 214, 0.18);
+}
+
+.section-infinity-saga {
+  --phase-a: #e62429;
+  --phase-b: #8e0f13;
+  --phase-glow: rgba(230, 36, 41, 0.18);
+}
+
+.section-mcu-phase-1 {
+  --phase-a: #ff5b3d;
+  --phase-b: #8f1018;
+  --phase-glow: rgba(255, 91, 61, 0.18);
+}
+
+.section-xmen-part-2 {
+  --phase-a: #b8c65a;
+  --phase-b: #3c4718;
+  --phase-glow: rgba(184, 198, 90, 0.18);
+}
+
+.section-amazing-spider-man {
+  --phase-a: #4fc8d8;
+  --phase-b: #0e3b44;
+  --phase-glow: rgba(79, 200, 216, 0.18);
+}
+
+.section-fant4stic {
+  --phase-a: #8794a8;
+  --phase-b: #262d39;
+  --phase-glow: rgba(135, 148, 168, 0.18);
+}
+
+.section-mcu-phase-2 {
+  --phase-a: #d5dde5;
+  --phase-b: #53636f;
+  --phase-glow: rgba(213, 221, 229, 0.18);
+}
+
+.section-xmen-part-3 {
+  --phase-a: #b8c65a;
+  --phase-b: #3c4718;
+  --phase-glow: rgba(184, 198, 90, 0.18);
+}
+
+.section-mcu-phase-3 {
+  --phase-a: #ef5a91;
+  --phase-b: #5a1030;
+  --phase-glow: rgba(239, 90, 145, 0.18);
+}
+
+.section-multiverse-saga {
+  --phase-a: #b88bf0;
+  --phase-b: #3c1d5a;
+  --phase-glow: rgba(184, 139, 240, 0.18);
+}
+
+.section-ssu-part-1 {
+  --phase-a: #c15a9e;
+  --phase-b: #43122f;
+  --phase-glow: rgba(193, 90, 158, 0.18);
+}
+
+.section-mcu-phase-4 {
+  --phase-a: #5bd6b4;
+  --phase-b: #0b443d;
+  --phase-glow: rgba(91, 214, 180, 0.18);
+}
+
+.section-spider-verse {
+  --phase-a: #e75aa8;
+  --phase-b: #4a1034;
+  --phase-glow: rgba(231, 90, 168, 0.18);
+}
+
+.section-ssu-part-2 {
+  --phase-a: #c15a9e;
+  --phase-b: #43122f;
+  --phase-glow: rgba(193, 90, 158, 0.18);
+}
+
+.section-mcu-phase-5 {
+  --phase-a: #b88bf0;
+  --phase-b: #3c1d5a;
+  --phase-glow: rgba(184, 139, 240, 0.18);
+}
+
+.section-mcu-phase-6 {
+  --phase-a: #a8d06a;
+  --phase-b: #3c4f20;
+  --phase-glow: rgba(168, 208, 106, 0.18);
+}
+
+.section-blade {
+  --phase-a: #8a1f24;
+  --phase-b: #2a090b;
+  --phase-glow: rgba(138, 31, 36, 0.18);
+}
+
+.section-ghost-rider {
+  --phase-a: #d47a2a;
+  --phase-b: #3d1d08;
+  --phase-glow: rgba(212, 122, 42, 0.18);
+}
+
+.section-unknown {
+  --phase-a: #e62429;
+  --phase-b: #8e0f13;
+  --phase-glow: rgba(230, 36, 41, 0.18);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -1895,6 +2027,31 @@ a:focus-visible {
   .panel-poster-grid {
     grid-template-columns: 92px minmax(0, 1fr);
   }
+}
+
+.dock-button[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red);
+  color: #050505;
+}
+
+body.is-overview #topbar,
+body.is-overview .dock,
+body.is-overview .hints {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+body.is-overview #topbar,
+body.is-overview .dock {
+  pointer-events: auto;
+}
+
+body.is-overview #topbar:hover,
+body.is-overview #topbar:focus-within,
+body.is-overview .dock:hover,
+body.is-overview .dock:focus-within {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,29 +31,64 @@ const AppUtils = {
   },
 
   phaseMeta(name) {
-    return MCU_PHASES.find((phase) => phase.name === name) || MCU_PHASES[0];
+    return MCU_PHASES.find((phase) => phase.name === name) || null;
   },
 
   phaseIndex(name) {
-    const index = MCU_PHASES.findIndex((phase) => phase.name === name);
-    return index === -1 ? 0 : index;
+    return MCU_PHASES.findIndex((phase) => phase.name === name);
   },
 
   phaseGradient(name, angle = "90deg") {
     const phase = AppUtils.phaseMeta(name);
-    return `linear-gradient(${angle}, ${phase.accent}, ${phase.deep})`;
+    const accent = phase ? phase.accent : "#e62429";
+    const deep = phase ? phase.deep : "#8e0f13";
+    return `linear-gradient(${angle}, ${accent}, ${deep})`;
   },
 
   phaseClass(name) {
     const suffixes = ["one", "two", "three", "four", "five", "six"];
-    return `phase-${suffixes[AppUtils.phaseIndex(name)]}`;
+    const index = AppUtils.phaseIndex(name);
+    return index === -1 ? "" : `phase-${suffixes[index]}`;
   },
 
   applyPhaseClass(element, name) {
     ["one", "two", "three", "four", "five", "six"].forEach((suffix) => {
       element.classList.remove(`phase-${suffix}`);
     });
-    element.classList.add(AppUtils.phaseClass(name));
+    if (AppUtils.phaseIndex(name) !== -1) {
+      element.classList.add(AppUtils.phaseClass(name));
+    }
+  },
+
+  sectionMeta(value) {
+    const id = typeof value === "string" ? value : value && value.section;
+    return MCU_SECTIONS.find((section) => section.id === id) || {
+      id: "unknown",
+      title: "Marvel Timeline",
+      short: "Timeline",
+      eyebrow: "Earth-616",
+      earth: "Earth-616",
+      earthLabel: "Earth-616",
+      accent: "#e62429",
+      deep: "#8e0f13",
+      years: "",
+      subtitle: "",
+      saga: ""
+    };
+  },
+
+  laneMeta(value) {
+    const id = typeof value === "string" ? value : value && value.lane;
+    return MCU_LANES.find((lane) => lane.id === id) || MCU_LANES[0];
+  },
+
+  applySectionTheme(element, value) {
+    const section = AppUtils.sectionMeta(value);
+    Array.from(element.classList)
+      .filter((name) => name.startsWith("section-"))
+      .forEach((name) => element.classList.remove(name));
+    element.classList.add(`section-${section.id}`);
+    return section;
   },
 
   relevanceMeta(value) {

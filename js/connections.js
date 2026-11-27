@@ -14,21 +14,19 @@ const Connections = {
   },
 
   drawChain(context, model, camera, state) {
-    const items = model.items;
     const zoom = camera.zoom;
     const selectedId = state.selectedId;
     const hoveredId = state.hoveredId;
 
-    for (let index = 0; index < items.length - 1; index += 1) {
-      const current = items[index];
-      const following = items[index + 1];
+    for (const group of model.chainGroups) {
+      const items = group.filter((item) => model.visibleIds.has(item.id));
+      for (let index = 0; index < items.length - 1; index += 1) {
+        const current = items[index];
+        const following = items[index + 1];
 
-      if (current.phase !== following.phase) {
-        continue;
-      }
-      if (!model.visibleIds.has(current.id) || !model.visibleIds.has(following.id)) {
-        continue;
-      }
+        if (state.overviewFilmsOnly && (current.type !== "movie" || following.type !== "movie")) {
+          continue;
+        }
 
       const startCenter = camera.worldToScreen(current.x, current.y);
       const endCenter = camera.worldToScreen(following.x, following.y);
@@ -72,12 +70,12 @@ const Connections = {
 
       const active = selectedId === current.id || selectedId === following.id;
       const hovered = hoveredId === current.id || hoveredId === following.id;
-      const phase = AppUtils.phaseMeta(current.phase);
+      const section = AppUtils.sectionMeta(current);
       const baseAlpha = zoom < 0.08 ? 0.05 : zoom < 0.16 ? 0.08 : 0.12;
 
       context.beginPath();
       context.strokeStyle = active
-        ? AppUtils.hexToRGBA(phase.accent, 0.72)
+        ? AppUtils.hexToRGBA(section.accent, 0.72)
         : hovered
           ? "rgba(244, 240, 232, 0.3)"
           : `rgba(244, 240, 232, ${baseAlpha})`;
@@ -96,7 +94,8 @@ const Connections = {
         end.x,
         end.y
       );
-      context.stroke();
+        context.stroke();
+      }
     }
 
     context.setLineDash([]);
@@ -109,6 +108,9 @@ const Connections = {
 
     model.bridges.forEach((bridge) => {
       if (!model.visibleIds.has(bridge.from) || !model.visibleIds.has(bridge.to)) {
+        return;
+      }
+      if (state.overviewFilmsOnly && (bridge.fromItem.type !== "movie" || bridge.toItem.type !== "movie")) {
         return;
       }
 

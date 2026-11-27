@@ -6,27 +6,27 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050505">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file:; script-src 'self' file:; font-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>The Doomsday Order · MCU Watch Timeline</title>
-  <meta name="description" content="The Doomsday Order: every MCU film, series, special and One-Shot, with the Sony, Fox, Blade and Ghost Rider universes connected across six phases.">
+  <title>MCU Release Timeline</title>
+  <meta name="description" content="Every MCU film, series, special and One-Shot in canonical watch order, with the Fox, Sony, Blade and Ghost Rider universes connected across the phases.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div id="app">
     <canvas id="starfield" aria-hidden="true"></canvas>
-    <canvas id="timeline" tabindex="0" role="application" aria-label="Interactive Doomsday Order timeline. Use the left and right arrow keys to travel and Space to mark the selected title watched." aria-describedby="hints"></canvas>
+    <canvas id="timeline" tabindex="0" role="application" aria-label="Interactive Marvel timeline. Use the left and right arrow keys to travel and Space to mark the selected title watched." aria-describedby="hints"></canvas>
 
     <header id="topbar">
       <div class="brand">
-        <p class="brand-kicker"><span class="brand-slash" aria-hidden="true"></span>Marvel Cinematic Universe · Fan watch order</p>
-        <h1>The Doomsday Order</h1>
-        <p class="brand-sub">Six phases. Five universes. One black road.</p>
+        <p class="brand-kicker"><span class="brand-slash" aria-hidden="true"></span>Marvel Cinematic Universe &middot; Canonical watch order</p>
+        <h1>MCU Release Timeline</h1>
+        <p class="brand-sub">Phases, legacy branches, and hidden corners on one continuous road.</p>
       </div>
       <div class="progress-card" aria-label="Watch progress">
         <div class="progress-copy">
           <span class="progress-label">Watch progress</span>
-          <span id="progress-count" class="progress-count" aria-live="polite">0 / 119</span>
+          <span id="progress-count" class="progress-count" aria-live="polite">0 / 118</span>
         </div>
-        <progress id="progress-track" class="progress-track" aria-label="Watch progress" max="119" value="0"></progress>
+        <progress id="progress-track" class="progress-track" aria-label="Watch progress" max="118" value="0"></progress>
         <span id="progress-percent" class="progress-percent">0% complete</span>
         <span id="progress-time" class="progress-time" aria-live="polite">Runtime loading</span>
       </div>
@@ -34,7 +34,7 @@
 
     <nav id="dock" class="dock" aria-label="Timeline controls">
       <button id="btn-reset" class="dock-button" type="button" title="Reset the view (R)">Reset</button>
-      <button id="btn-overview" class="dock-button" type="button" title="Fit the whole timeline (O)">Overview</button>
+      <button id="btn-overview" class="dock-button" type="button" aria-pressed="false" title="Fit films only (O)">Film overview</button>
       <button id="btn-next" class="dock-button" type="button" title="Go to the next unwatched title (N)">Next unwatched</button>
       <span class="dock-separator" aria-hidden="true"></span>
       <button id="btn-explore" class="dock-button" type="button" aria-expanded="false" aria-controls="toolbar" title="Search and filter (F)">Explore</button>
@@ -51,7 +51,7 @@
       </div>
 
       <div class="search-field">
-        <input id="search-input" type="search" placeholder="Title, year, era, universe&hellip;" autocomplete="off" spellcheck="false" aria-label="Search the timeline">
+        <input id="search-input" type="search" placeholder="Title, year, section, universe&hellip;" autocomplete="off" spellcheck="false" aria-label="Search the timeline">
         <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">&times;</button>
       </div>
       <div id="search-results" class="search-results hidden" aria-live="polite"></div>
@@ -67,8 +67,8 @@
       </div>
 
       <div class="filter-section">
-        <p class="filter-label">Phase</p>
-        <div id="phase-chips" class="chips phase-chips" aria-label="Filter by phase"></div>
+        <p class="filter-label">Section</p>
+        <div id="phase-chips" class="chips phase-chips" aria-label="Filter by section"></div>
       </div>
 
       <div class="filter-section">
@@ -103,15 +103,19 @@
           <input type="checkbox" id="filter-unwatched">
           <span>Unwatched only</span>
         </label>
+        <label class="switch" for="filter-hidden">
+          <input type="checkbox" id="filter-hidden">
+          <span>Show hidden titles</span>
+        </label>
       </div>
 
       <div class="panel-foot">
-        <span id="visible-count">119 titles</span>
+        <span id="visible-count">118 titles</span>
         <button id="filter-clear" class="text-button" type="button">Clear all</button>
       </div>
 
       <div id="phase-key" class="phase-key" aria-label="Phase gradient legend"></div>
-      <p class="source-note">Phase colors are a reading key, not an official Marvel palette.</p>
+      <p class="source-note">Section accents are a reading key, not an official Marvel palette.</p>
     </section>
 
     <aside id="info-panel" class="panel panel-right hidden" aria-label="Title details" aria-hidden="true">
@@ -128,10 +132,10 @@
         <button id="checklist-close" class="icon-button" type="button" aria-label="Close watch checklist">&times;</button>
       </div>
       <div class="checklist-summary">
-        <span id="checklist-count">0 of 119 watched</span>
-        <progress id="checklist-track" class="progress-track" aria-label="Checklist progress" max="119" value="0"></progress>
+        <span id="checklist-count">0 of 118 watched</span>
+        <progress id="checklist-track" class="progress-track" aria-label="Checklist progress" max="118" value="0"></progress>
       </div>
-      <ol id="checklist-list" class="checklist-list" aria-label="Chronological watch checklist"></ol>
+      <ol id="checklist-list" class="checklist-list" aria-label="Canonical watch checklist"></ol>
     </aside>
 
     <aside id="hover-card" class="hover-card hidden" aria-hidden="true">
@@ -146,26 +150,26 @@
       <span>Hover a title for the poster</span>
       <span>Click to pin details</span>
       <span>&larr; &rarr; to travel</span>
-      <span class="hint-credit">Posters via Wikipedia &amp; TVmaze</span>
+      <span class="hint-credit">Posters via Wikipedia, TVmaze &amp; Marvel.com</span>
     </div>
 
     <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
       <div class="intro-card">
         <p class="eyebrow">Unofficial fan timeline &middot; Updated November 2026</p>
-        <h1 id="intro-title">The Doomsday Order</h1>
-        <p class="intro-lede">Every MCU film, series, special and One-Shot, with the Sony, Fox, Blade and Ghost Rider universes spliced in where they matter. Six phases. One black-road timeline.</p>
+        <h1 id="intro-title">MCU Release Timeline</h1>
+        <p class="intro-lede">Every film, series, special and One-Shot across the MCU phases and the legacy Fox, Sony, Blade and Ghost Rider universes. Hidden titles stay out of the way until you ask for them.</p>
         <div class="intro-stats">
-          <div><strong id="intro-count">119</strong><span>Titles</span></div>
-          <div><strong id="intro-movies">76</strong><span>Films</span></div>
-          <div><strong id="intro-series">35</strong><span>Series</span></div>
+          <div><strong id="intro-count">118</strong><span>Titles</span></div>
+          <div><strong id="intro-movies">71</strong><span>Films</span></div>
+          <div><strong id="intro-series">39</strong><span>Series</span></div>
           <div><strong id="intro-extras">8</strong><span>Extras</span></div>
         </div>
-        <div id="intro-phases" class="intro-phases" aria-label="Six phase color key"></div>
+        <div id="intro-phases" class="intro-phases" aria-label="MCU phase color key"></div>
         <div class="intro-actions">
           <button id="intro-start" class="primary-button" type="button">Begin at the beginning</button>
           <button id="intro-overview" class="ghost-button" type="button">See the whole map</button>
         </div>
-        <p class="intro-foot">Source: <a href="https://www.reddit.com/r/MCUWorld/comments/1wtka3d/" target="_blank" rel="noreferrer">The Doomsday Order</a>, cross-checked with Marvel Studios' Phase One–Six slate. <button id="intro-open-check" class="link-button" type="button">Open the checklist</button></p>
+        <p class="intro-foot">Source: <a href="https://www.marvel.com/movies" target="_blank" rel="noreferrer">Marvel.com</a> release data and Marvel Studios' Phase One&ndash;Six slate, arranged in the canonical watch order. <button id="intro-open-check" class="link-button" type="button">Open the checklist</button></p>
       </div>
     </div>
 

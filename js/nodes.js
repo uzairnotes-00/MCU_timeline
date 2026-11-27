@@ -1,94 +1,177 @@
-﻿class TimelineModel {
-  constructor(items) {
-    this.items = items.map((item, index) => ({
+class TimelineModel {
+  constructor(items, options = {}) {
+    this.allItems = items.map((item) => ({
       ...item,
-      index,
+      index: 0,
       x: 0,
       y: 0,
       width: 236,
       height: 98,
       radius: 44,
-      phaseStart: false,
-      universeStart: false,
+      sectionStart: false,
+      laneStart: false,
       row: 0,
       col: 0
     }));
-    this.byId = new Map(this.items.map((item) => [item.id, item]));
+    this.allById = new Map(this.allItems.map((item) => [item.id, item]));
+    this.showHidden = options.showHidden === true;
+    this.items = [];
+    this.byId = new Map();
+    this.visibleIds = new Set();
+    this.sectionBands = [];
+    this.laneBands = [];
+    this.chainGroups = [];
+    this.bridges = [];
+    this.bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+    this.rebuild();
+  }
+
+  setShowHidden(value) {
+    const next = value === true;
+    if (next === this.showHidden) {
+      return false;
+    }
+    this.showHidden = next;
+    this.rebuild();
+    return true;
+  }
+
+  rebuild() {
+    this.items = this.allItems.filter((item) => this.showHidden || !item.hidden);
+    this.byId = new Map(this.allItems.map((item) => [item.id, item]));
+    this.items.forEach((item, index) => {
+      item.index = index;
+    });
     this.visibleIds = new Set(this.items.map((item) => item.id));
     this.bridges = MCU_BRIDGES
       .map((bridge) => ({
         ...bridge,
-        fromItem: this.byId.get(bridge.from),
-        toItem: this.byId.get(bridge.to)
+        fromItem: this.allById.get(bridge.from),
+        toItem: this.allById.get(bridge.to)
       }))
       .filter((bridge) => bridge.fromItem && bridge.toItem);
-    this.phaseBands = [];
     this.layout();
   }
 
   layout() {
-    const maxCols = 14;
+    const maxCols = 12;
     const colGap = 268;
     const rowGap = 190;
-    const phaseGap = 110;
+    const laneGap = 46;
+    const sectionGap = 118;
+    const sagaHeight = 84;
     let cursorY = 0;
     let globalRow = 0;
-    let previousUniverse = null;
+    let sectionIndex = 0;
 
-    this.phaseBands = [];
+    this.sectionBands = [];
+    this.laneBands = [];
+    this.chainGroups = [];
 
-    MCU_PHASES.forEach((phase) => {
-      const phaseItems = this.items.filter((item) => item.phase === phase.name);
-      if (phaseItems.length === 0) {
+    MCU_SECTIONS.forEach((section) => {
+      if (section.kind === "saga") {
+        this.sectionBands.push({
+          ...section,
+          sectionIndex: null,
+          minX: -330,
+          maxX: 0,
+          minY: cursorY,
+          maxY: cursorY + sagaHeight,
+          labelX: -308,
+          labelY: cursorY + 14,
+          rowCount: 0,
+          lanes: []
+        });
+        cursorY += sagaHeight + 74;
         return;
       }
 
-      const rowCount = Math.ceil(phaseItems.length / maxCols);
-      const bandTop = cursorY - 72;
-      const bandBottom = cursorY + (rowCount - 1) * rowGap + 72;
+      if (section.hidden && !this.showHidden) {
+        return;
+      }
 
-      phaseItems.forEach((item, index) => {
-        const rowIndex = Math.floor(index / maxCols);
-        const colIndex = index % maxCols;
-        const rowItems = phaseItems.slice(rowIndex * maxCols, (rowIndex + 1) * maxCols);
-        const direction = rowIndex % 2 === 0 ? 1 : -1;
-        const rowWidth = Math.max(0, (rowItems.length - 1) * colGap);
+      const sectionItems = this.items.filter((item) => item.section === section.id);
+      if (sectionItems.length === 0) {
+        return;
+      }
 
-        item.x = direction === 1 ? colIndex * colGap : rowWidth - colIndex * colGap;
-        item.y = cursorY + rowIndex * rowGap;
-        item.row = globalRow + rowIndex;
-        item.col = colIndex;
-        item.rowDirection = direction;
-        item.phaseStart = index === 0;
-        item.universeStart = index === 0 || item.universe !== previousUniverse;
-        previousUniverse = item.universe;
+      sectionIndex += 1;
+      const bandTop = cursorY - 76;
+      let laneCursor = cursorY;
+      const lanes = [];
+
+      MCU_LANES.forEach((lane) => {
+        const laneItems = sectionItems.filter((item) => item.lane === lane.id);
+        if (laneItems.length === 0) {
+          return;
+        }
+
+        const rowCount = Math.ceil(laneItems.length / maxCols);
+        laneItems.forEach((item, index) => {
+          const rowIndex = Math.floor(index / maxCols);
+          const colIndex = index % maxCols;
+          const rowItems = laneItems.slice(rowIndex * maxCols, (rowIndex + 1) * maxCols);
+          const direction = rowIndex % 2 === 0 ? 1 : -1;
+          const rowWidth = Math.max(0, (rowItems.length - 1) * colGap);
+
+          item.x = direction === 1 ? colIndex * colGap : rowWidth - colIndex * colGap;
+          item.y = laneCursor + rowIndex * rowGap;
+          item.row = globalRow + rowIndex;
+          item.col = colIndex;
+          item.rowDirection = direction;
+          item.sectionStart = index === 0;
+          item.laneStart = index === 0;
+        });
+
+        const laneBand = {
+          id: lane.id,
+          type: lane.type,
+          label: lane.label,
+          section: section.id,
+          y: laneCursor,
+          labelY: laneCursor,
+          minX: -330,
+          maxX: Math.max(...laneItems.map((item) => item.x)) + 190,
+          rowCount,
+          items: laneItems
+        };
+
+        lanes.push(laneBand);
+        this.laneBands.push(laneBand);
+        this.chainGroups.push(laneItems);
+        laneCursor += rowCount * rowGap + laneGap;
+        globalRow += rowCount;
       });
 
-      this.phaseBands.push({
-        name: phase.name,
-        saga: phase.saga,
-        subtitle: phase.subtitle,
-        years: phase.years,
+      const sectionBottom = laneCursor - laneGap + 76;
+      this.sectionBands.push({
+        ...section,
+        sectionIndex,
         minX: -330,
-        maxX: (maxCols - 1) * colGap + 190,
+        maxX: Math.max(...sectionItems.map((item) => item.x)) + 190,
         minY: bandTop,
-        maxY: bandBottom,
+        maxY: sectionBottom,
         labelX: -308,
-        labelY: cursorY - 128,
-        rowCount
+        labelY: bandTop + 16,
+        rowCount: lanes.reduce((total, lane) => total + lane.rowCount, 0),
+        lanes
       });
 
-      globalRow += rowCount;
-      cursorY += rowCount * rowGap + phaseGap;
+      cursorY = sectionBottom + sectionGap;
     });
+
+    if (this.items.length === 0) {
+      this.bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+      return;
+    }
 
     const xs = this.items.map((item) => item.x);
     const ys = this.items.map((item) => item.y);
     this.bounds = {
       minX: -330,
-      maxX: Math.max(...xs) + 180,
+      maxX: Math.max(...xs) + 190,
       minY: Math.min(...ys) - 180,
-      maxY: Math.max(...ys) + 120
+      maxY: Math.max(...ys) + 140
     };
   }
 
@@ -96,7 +179,7 @@
     return this.byId.get(id) || null;
   }
 
-  applyFilters(filters, watched) {
+  setFilters(filters, watched) {
     const types = filters.types;
     const phaseSet = filters.phases;
     const universeSet = filters.universes;
@@ -112,7 +195,7 @@
       if (universeSet.size > 0 && !universeSet.has(item.universe)) {
         return;
       }
-      if (phaseSet.size > 0 && !phaseSet.has(item.phase)) {
+      if (phaseSet.size > 0 && !phaseSet.has(item.section)) {
         return;
       }
       if (relevanceSet.size > 0 && !relevanceSet.has(item.relevance)) {
@@ -125,6 +208,10 @@
     });
 
     return this.visibleIds.size;
+  }
+
+  applyFilters(filters, watched) {
+    return this.setFilters(filters, watched);
   }
 
   isVisible(item) {
@@ -185,18 +272,41 @@
     const ys = visible.map((item) => item.y);
     return {
       minX: Math.min(...xs) - 270,
-      maxX: Math.max(...xs) + 170,
-      minY: Math.min(...ys) - 140,
-      maxY: Math.max(...ys) + 140
+      maxX: Math.max(...xs) + 190,
+      minY: Math.min(...ys) - 160,
+      maxY: Math.max(...ys) + 160
     };
   }
 
-  hitTest(screenX, screenY, camera) {
+  filmOverviewItems() {
+    return this.items.filter((item) => item.type === "movie" && this.visibleIds.has(item.id));
+  }
+
+  filmOverviewBounds() {
+    const visible = this.filmOverviewItems();
+    if (visible.length === 0) {
+      return this.visibleBounds();
+    }
+
+    const xs = visible.map((item) => item.x);
+    const ys = visible.map((item) => item.y);
+    return {
+      minX: Math.min(...xs) - 270,
+      maxX: Math.max(...xs) + 190,
+      minY: Math.min(...ys) - 160,
+      maxY: Math.max(...ys) + 160
+    };
+  }
+
+  hitTest(screenX, screenY, camera, predicate) {
     let closest = null;
     let closestDistance = Infinity;
 
     this.items.forEach((item) => {
       if (!this.visibleIds.has(item.id)) {
+        return;
+      }
+      if (predicate && !predicate(item)) {
         return;
       }
 
@@ -235,7 +345,11 @@ class TimelineRenderer {
   }
 
   loadLogos() {
-    this.model.items.forEach((item) => {
+    this.model.allItems.forEach((item) => {
+      if (item.logo === false) {
+        return;
+      }
+
       const image = new Image();
       const entry = {
         image,
@@ -289,74 +403,96 @@ class TimelineRenderer {
     context.clearRect(0, 0, this.width, this.height);
 
     Connections.draw(context, this.model, this.camera, state);
-    this.drawPhaseLabels(context);
-    this.drawUniverseLabels(context);
+    this.drawSectionLabels(context);
+    this.drawLaneLabels(context);
     this.drawNodes(context, state, time);
   }
 
-  drawPhaseLabels(context) {
+  drawSectionLabels(context) {
     context.save();
+    context.textAlign = "left";
     context.textBaseline = "top";
 
-    this.model.phaseBands.forEach((band) => {
+    this.model.sectionBands.forEach((band) => {
       const point = this.camera.worldToScreen(band.labelX, band.labelY);
-      if (point.x < -180 || point.x > this.width + 30 || point.y < -80 || point.y > this.height + 80) {
+      if (point.x < -360 || point.x > this.width + 30 || point.y < -120 || point.y > this.height + 120) {
         return;
       }
 
-      const phase = AppUtils.phaseMeta(band.name);
-      const number = String(AppUtils.phaseIndex(band.name) + 1).padStart(2, "0");
-      const rule = context.createLinearGradient(point.x, point.y, point.x, point.y + 40);
-      rule.addColorStop(0, phase.accent);
+      const accent = band.accent || "#e62429";
+      const isSaga = band.kind === "saga";
+      const ruleHeight = isSaga ? 62 : 54;
+      const rule = context.createLinearGradient(point.x, point.y, point.x, point.y + ruleHeight);
+      rule.addColorStop(0, accent);
       rule.addColorStop(1, "rgba(5, 5, 5, 0)");
       context.fillStyle = rule;
-      context.fillRect(point.x, point.y + 1, 2, 40);
+      context.fillRect(point.x, point.y + 1, 2, ruleHeight);
+
+      if (isSaga) {
+        context.font = '700 8px "Bahnschrift", "Segoe UI", Arial, sans-serif';
+        context.letterSpacing = "1.6px";
+        context.fillStyle = AppUtils.hexToRGBA(accent, 0.88);
+        context.fillText("SAGA", point.x + 13, point.y);
+
+        context.font = '600 15px "Bahnschrift", "Segoe UI", Arial, sans-serif';
+        context.letterSpacing = "1.4px";
+        context.fillStyle = "rgba(244, 240, 232, 0.96)";
+        context.fillText(band.title.toUpperCase(), point.x + 13, point.y + 17);
+
+        context.font = '500 8px "Segoe UI", Arial, sans-serif';
+        context.letterSpacing = "0.7px";
+        context.fillStyle = "rgba(244, 240, 232, 0.44)";
+        context.fillText(`${band.years} · ${band.subtitle.toUpperCase()}`, point.x + 13, point.y + 40);
+        return;
+      }
+
+      const eyebrow = band.eyebrow || band.earth || "";
+      const title = band.short || band.title;
+      const years = band.years || "";
 
       context.font = '700 8px "Bahnschrift", "Segoe UI", Arial, sans-serif';
-      context.letterSpacing = "1.2px";
-      context.fillStyle = phase.accent;
-      context.fillText(number, point.x + 11, point.y);
+      context.letterSpacing = "1.4px";
+      context.fillStyle = AppUtils.hexToRGBA(accent, 0.9);
+      context.fillText(eyebrow.toUpperCase(), point.x + 13, point.y);
 
-      context.font = '600 9px "Bahnschrift", "Segoe UI", Arial, sans-serif';
-      context.letterSpacing = "1.6px";
-      context.fillStyle = "rgba(244, 240, 232, 0.9)";
-      context.fillText(band.name.toUpperCase(), point.x + 28, point.y);
+      context.font = '600 10.5px "Bahnschrift", "Segoe UI", Arial, sans-serif';
+      context.letterSpacing = "1.2px";
+      context.fillStyle = "rgba(244, 240, 232, 0.94)";
+      context.fillText(title.toUpperCase(), point.x + 13, point.y + 15);
 
       context.font = '500 7.5px "Segoe UI", Arial, sans-serif';
-      context.letterSpacing = "0.8px";
-      context.fillStyle = "rgba(244, 240, 232, 0.38)";
-      context.fillText(`${band.saga.toUpperCase()} Â· ${band.years}`, point.x + 28, point.y + 15);
+      context.letterSpacing = "0.7px";
+      context.fillStyle = "rgba(244, 240, 232, 0.4)";
+      context.fillText(`${years} · ${band.subtitle || ""}`.toUpperCase(), point.x + 13, point.y + 32);
     });
 
     context.letterSpacing = "0px";
     context.restore();
   }
 
-  drawUniverseLabels(context) {
-    if (this.camera.zoom < 0.34) {
+  drawLaneLabels(context) {
+    if (this.camera.zoom < 0.3) {
       return;
     }
 
     context.save();
-    context.textAlign = "center";
+    context.textAlign = "left";
     context.textBaseline = "bottom";
 
-    this.model.items.forEach((item) => {
-      if (!item.universeStart || item.universe === "mcu" || !this.model.visibleIds.has(item.id)) {
+    this.model.laneBands.forEach((lane) => {
+      const point = this.camera.worldToScreen(-308, lane.labelY - 13);
+      if (point.x < -220 || point.x > this.width + 30 || point.y < -40 || point.y > this.height + 40) {
         return;
       }
 
-      const point = this.camera.worldToScreen(item.x, item.y);
-      const offset = (item.height * this.camera.zoom) / 2 + 10;
-      if (point.x < -120 || point.x > this.width + 120 || point.y < -50 || point.y > this.height + 50) {
-        return;
-      }
+      const section = AppUtils.sectionMeta(lane.section);
+      context.font = '700 7px "Bahnschrift", "Segoe UI", Arial, sans-serif';
+      context.letterSpacing = "1.5px";
+      context.fillStyle = "rgba(244, 240, 232, 0.46)";
+      context.fillText(lane.label.toUpperCase(), point.x, point.y);
 
-      const universe = AppUtils.universeMeta(item.universe);
-      context.font = '600 6.5px "Segoe UI", Arial, sans-serif';
-      context.letterSpacing = "1.3px";
-      context.fillStyle = "rgba(244, 240, 232, 0.34)";
-      context.fillText(`${universe.short.toUpperCase()} UNIVERSE`, point.x, point.y - offset);
+      context.fillStyle = AppUtils.hexToRGBA(section.accent, 0.8);
+      context.fillRect(point.x - 10, point.y - 7, 4, 1);
     });
 
     context.letterSpacing = "0px";
@@ -366,6 +502,9 @@ class TimelineRenderer {
   drawNodes(context, state, time) {
     this.model.items.forEach((item) => {
       if (!this.model.visibleIds.has(item.id)) {
+        return;
+      }
+      if (state.overviewFilmsOnly && item.type !== "movie") {
         return;
       }
 
@@ -393,7 +532,8 @@ class TimelineRenderer {
     const zoom = this.camera.zoom;
     const width = item.width * zoom;
     const height = item.height * zoom;
-    const phase = AppUtils.phaseMeta(item.phase);
+    const section = AppUtils.sectionMeta(item);
+    const accent = section.accent;
     const essential = item.relevance === "essential";
     const active = state.selected || state.hovered;
 
@@ -422,7 +562,7 @@ class TimelineRenderer {
       Math.max(20, width * 0.62)
     );
     const glowAlpha = state.selected ? 0.14 : state.hovered ? 0.09 : 0.026;
-    glow.addColorStop(0, AppUtils.hexToRGBA(phase.accent, glowAlpha));
+    glow.addColorStop(0, AppUtils.hexToRGBA(accent, glowAlpha));
     glow.addColorStop(1, "rgba(0, 0, 0, 0)");
     context.fillStyle = glow;
     context.beginPath();
@@ -466,11 +606,11 @@ class TimelineRenderer {
         textGradient.addColorStop(0, "#ffffff");
         textGradient.addColorStop(1, "#ffffff");
       } else if (state.watched) {
-        textGradient.addColorStop(0, AppUtils.hexToRGBA(phase.accent, 0.28));
+        textGradient.addColorStop(0, AppUtils.hexToRGBA(accent, 0.28));
         textGradient.addColorStop(1, "rgba(242, 238, 231, 0.34)");
       } else {
-        textGradient.addColorStop(0, phase.accent);
-        textGradient.addColorStop(0.52, AppUtils.hexToRGBA(phase.accent, 0.92));
+        textGradient.addColorStop(0, accent);
+        textGradient.addColorStop(0.52, AppUtils.hexToRGBA(accent, 0.92));
         textGradient.addColorStop(1, "rgba(244, 240, 232, 0.96)");
       }
 
@@ -493,7 +633,7 @@ class TimelineRenderer {
           ? "rgba(255, 255, 255, 0.82)"
           : state.watched
             ? "rgba(242, 238, 231, 0.28)"
-            : AppUtils.hexToRGBA(phase.accent, 0.58);
+            : AppUtils.hexToRGBA(accent, 0.58);
         textLogo.subLines.forEach((line) => {
           context.fillText(line, point.x, cursorY + textLogo.subSize * 0.52);
           cursorY += textLogo.subSize * 1.08;
@@ -517,13 +657,13 @@ class TimelineRenderer {
     );
 
     if (state.selected) {
-      underline.addColorStop(0, "rgba(230, 36, 41, 0.18)");
-      underline.addColorStop(0.5, "rgba(230, 36, 41, 0.98)");
-      underline.addColorStop(1, "rgba(230, 36, 41, 0.18)");
+      underline.addColorStop(0, AppUtils.hexToRGBA(accent, 0.18));
+      underline.addColorStop(0.5, AppUtils.hexToRGBA(accent, 0.98));
+      underline.addColorStop(1, AppUtils.hexToRGBA(accent, 0.18));
     } else {
       underline.addColorStop(0, "rgba(0, 0, 0, 0)");
-      underline.addColorStop(0.18, AppUtils.hexToRGBA(phase.accent, state.hovered ? 0.95 : 0.6));
-      underline.addColorStop(0.82, AppUtils.hexToRGBA(phase.accent, state.hovered ? 0.95 : 0.42));
+      underline.addColorStop(0.18, AppUtils.hexToRGBA(accent, state.hovered ? 0.95 : 0.6));
+      underline.addColorStop(0.82, AppUtils.hexToRGBA(accent, state.hovered ? 0.95 : 0.42));
       underline.addColorStop(1, "rgba(0, 0, 0, 0)");
     }
 
@@ -567,7 +707,7 @@ class TimelineRenderer {
     }
 
     if (state.searched && !state.selected) {
-      context.strokeStyle = AppUtils.hexToRGBA(phase.accent, 0.78);
+      context.strokeStyle = AppUtils.hexToRGBA(accent, 0.78);
       context.lineWidth = 1;
       context.setLineDash([3, 4]);
       this.strokeBracket(context, point, width, height, 6);
@@ -575,11 +715,11 @@ class TimelineRenderer {
     }
 
     if (state.selected) {
-      context.strokeStyle = "rgba(230, 36, 41, 0.96)";
+      context.strokeStyle = AppUtils.hexToRGBA(accent, 0.96);
       context.lineWidth = 1.5;
       this.strokeBracket(context, point, width, height, 5);
     } else if (state.hovered) {
-      context.strokeStyle = AppUtils.hexToRGBA(phase.accent, 0.82);
+      context.strokeStyle = AppUtils.hexToRGBA(accent, 0.82);
       context.lineWidth = 1;
       this.strokeBracket(context, point, width, height, 5);
     }
