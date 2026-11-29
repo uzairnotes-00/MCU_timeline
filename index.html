@@ -150,6 +150,7 @@
       <span>Hover a title for the poster</span>
       <span>Click to pin details</span>
       <span>&larr; &rarr; to travel</span>
+      <button id="tour-replay" class="hint-button" type="button">Replay tour</button>
       <span class="hint-credit">Posters via Wikipedia, TVmaze &amp; Marvel.com</span>
     </div>
 
@@ -166,7 +167,8 @@
         </div>
         <div id="intro-phases" class="intro-phases" aria-label="MCU phase color key"></div>
         <div class="intro-actions">
-          <button id="intro-start" class="primary-button" type="button">Begin at the beginning</button>
+          <button id="intro-tour" class="primary-button" type="button">Take the quick tour</button>
+          <button id="intro-start" class="ghost-button" type="button">Skip to timeline</button>
           <button id="intro-overview" class="ghost-button" type="button">See the whole map</button>
         </div>
         <p class="intro-foot">Source: <a href="https://www.marvel.com/movies" target="_blank" rel="noreferrer">Marvel.com</a> release data and Marvel Studios' Phase One&ndash;Six slate, arranged in the canonical watch order. <button id="intro-open-check" class="link-button" type="button">Open the checklist</button></p>
@@ -178,12 +180,42 @@
     </noscript>
   </div>
 
+  <div id="tour" class="tour hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body" aria-hidden="true">
+    <div id="tour-spotlight" class="tour-spotlight" aria-hidden="true"></div>
+    <svg id="tour-arrows" class="tour-arrows" aria-hidden="true">
+      <defs>
+        <marker id="tour-arrowhead-shadow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#050505"></path>
+        </marker>
+        <marker id="tour-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffd166"></path>
+        </marker>
+      </defs>
+      <path id="tour-arrow-shadow" class="tour-arrow-shadow" marker-end="url(#tour-arrowhead-shadow)"></path>
+      <path id="tour-arrow" class="tour-arrow" marker-end="url(#tour-arrowhead)"></path>
+    </svg>
+    <section id="tour-card" class="tour-card" tabindex="-1">
+      <div class="tour-top">
+        <span id="tour-step" class="tour-step">1 / 5</span>
+        <button id="tour-skip" class="tour-skip" type="button">Skip tour</button>
+      </div>
+      <p id="tour-eyebrow" class="eyebrow">Quick tour</p>
+      <h2 id="tour-title">The timeline map</h2>
+      <p id="tour-body" class="tour-body"></p>
+      <div class="tour-actions">
+        <button id="tour-back" class="ghost-button" type="button">Back</button>
+        <button id="tour-next" class="primary-button" type="button">Next</button>
+      </div>
+    </section>
+  </div>
+
   <script src="js/data.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/camera.js"></script>
   <script src="js/starfield.js"></script>
   <script src="js/connections.js"></script>
   <script src="js/nodes.js"></script>
+  <script src="js/tour.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

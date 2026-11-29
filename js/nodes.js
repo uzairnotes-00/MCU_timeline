@@ -23,6 +23,8 @@ class TimelineModel {
     this.chainGroups = [];
     this.bridges = [];
     this.bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+    this.overviewKey = "";
+    this.overviewBounds = null;
     this.rebuild();
   }
 
@@ -282,23 +284,47 @@ class TimelineModel {
     return this.items.filter((item) => item.type === "movie" && this.visibleIds.has(item.id));
   }
 
-  filmOverviewBounds() {
+  buildFilmOverview(columns = this.overviewColumns || 8) {
     const visible = this.filmOverviewItems();
-    if (visible.length === 0) {
-      return this.visibleBounds();
+    const key = `${columns}|${Array.from(this.visibleIds).join("|")}`;
+    if (key === this.overviewKey && this.overviewBounds) {
+      return this.overviewBounds;
     }
 
-    const xs = visible.map((item) => item.x);
-    const ys = visible.map((item) => item.y);
-    return {
-      minX: Math.min(...xs) - 270,
-      maxX: Math.max(...xs) + 190,
-      minY: Math.min(...ys) - 160,
-      maxY: Math.max(...ys) + 160
+    this.overviewColumns = columns;
+    const colGap = 268;
+    const rowGap = 122;
+    const padX = 110;
+    const padY = 90;
+
+    visible.forEach((item, index) => {
+      item.overview = {
+        x: (index % columns) * colGap,
+        y: Math.floor(index / columns) * rowGap
+      };
+    });
+
+    this.overviewKey = key;
+    if (visible.length === 0) {
+      this.overviewBounds = this.visibleBounds();
+      return this.overviewBounds;
+    }
+
+    const usedColumns = Math.min(columns, visible.length);
+    this.overviewBounds = {
+      minX: -padX,
+      maxX: (usedColumns - 1) * colGap + padX,
+      minY: -padY,
+      maxY: Math.floor((visible.length - 1) / columns) * rowGap + padY
     };
+    return this.overviewBounds;
   }
 
-  hitTest(screenX, screenY, camera, predicate) {
+  filmOverviewBounds(columns = this.overviewColumns || 8) {
+    return this.buildFilmOverview(columns);
+  }
+
+  hitTest(screenX, screenY, camera, predicate, overview = false) {
     let closest = null;
     let closestDistance = Infinity;
 
@@ -310,7 +336,8 @@ class TimelineModel {
         return;
       }
 
-      const point = camera.worldToScreen(item.x, item.y);
+      const position = overview && item.overview ? item.overview : item;
+      const point = camera.worldToScreen(position.x, position.y);
       const width = Math.max(15, item.width * camera.zoom);
       const height = Math.max(12, item.height * camera.zoom);
       const dx = Math.abs(screenX - point.x);
@@ -403,12 +430,52 @@ class TimelineRenderer {
     context.clearRect(0, 0, this.width, this.height);
 
     Connections.draw(context, this.model, this.camera, state);
-    this.drawSectionLabels(context);
-    this.drawLaneLabels(context);
+    if (state.overviewFilmsOnly) {
+      this.drawOverviewHeader(context);
+    } else {
+      this.drawSectionLabels(context);
+      this.drawLaneLabels(context);
+    }
     this.drawNodes(context, state, time);
   }
 
+  drawOverviewHeader(context) {
+    const count = this.model.filmOverviewItems().length;
+    const x = 28;
+    const y = this.height - 76;
+
+    context.save();
+    context.textAlign = "left";
+    context.textBaseline = "top";
+    context.fillStyle = "#e62429";
+    context.fillRect(x, y - 10, 18, 2);
+
+    context.font = '700 8px "Bahnschrift", "Segoe UI", Arial, sans-serif';
+    context.letterSpacing = "1.8px";
+    context.fillStyle = "rgba(230, 36, 41, 0.9)";
+    context.fillText("FILM OVERVIEW", x, y);
+
+    context.font = '600 12px "Bahnschrift", "Segoe UI", Arial, sans-serif';
+    context.letterSpacing = "1.1px";
+    context.fillStyle = "rgba(244, 240, 232, 0.9)";
+    context.fillText(`${count} FILMS \u00b7 CANONICAL ORDER`, x, y + 16);
+
+    context.font = '500 8px "Segoe UI", Arial, sans-serif';
+    context.letterSpacing = "0.6px";
+    context.fillStyle = "rgba(244, 240, 232, 0.42)";
+    context.fillText("SCROLL TO ZOOM \u00b7 DRAG TO PAN", x, y + 36);
+    context.fillText("CLICK A FILM OR PRESS ESC TO RETURN", x, y + 48);
+    context.letterSpacing = "0px";
+    context.restore();
+  }
+
   drawSectionLabels(context) {
+    const zoom = this.camera.zoom;
+    if (zoom < 0.3) {
+      return;
+    }
+
+    const gapPx = 76 * zoom;
     context.save();
     context.textAlign = "left";
     context.textBaseline = "top";
@@ -421,28 +488,39 @@ class TimelineRenderer {
 
       const accent = band.accent || "#e62429";
       const isSaga = band.kind === "saga";
-      const ruleHeight = isSaga ? 62 : 54;
+      const baseRuleHeight = isSaga ? 62 : 54;
+      const ruleHeight = Math.min(baseRuleHeight, gapPx * 0.9);
+      const labelScale = AppUtils.clamp(
+        (gapPx * 0.86) / (isSaga ? 54 : 44),
+        0.4,
+        1.1
+      );
       const rule = context.createLinearGradient(point.x, point.y, point.x, point.y + ruleHeight);
       rule.addColorStop(0, accent);
       rule.addColorStop(1, "rgba(5, 5, 5, 0)");
       context.fillStyle = rule;
       context.fillRect(point.x, point.y + 1, 2, ruleHeight);
 
+      context.save();
+      context.translate(point.x, point.y);
+      context.scale(labelScale, labelScale);
+
       if (isSaga) {
         context.font = '700 8px "Bahnschrift", "Segoe UI", Arial, sans-serif';
         context.letterSpacing = "1.6px";
         context.fillStyle = AppUtils.hexToRGBA(accent, 0.88);
-        context.fillText("SAGA", point.x + 13, point.y);
+        context.fillText("SAGA", 13, 0);
 
         context.font = '600 15px "Bahnschrift", "Segoe UI", Arial, sans-serif';
         context.letterSpacing = "1.4px";
         context.fillStyle = "rgba(244, 240, 232, 0.96)";
-        context.fillText(band.title.toUpperCase(), point.x + 13, point.y + 17);
+        context.fillText(band.title.toUpperCase(), 13, 17);
 
         context.font = '500 8px "Segoe UI", Arial, sans-serif';
         context.letterSpacing = "0.7px";
         context.fillStyle = "rgba(244, 240, 232, 0.44)";
-        context.fillText(`${band.years} · ${band.subtitle.toUpperCase()}`, point.x + 13, point.y + 40);
+        context.fillText(`${band.years} · ${band.subtitle.toUpperCase()}`, 13, 40);
+        context.restore();
         return;
       }
 
@@ -453,17 +531,18 @@ class TimelineRenderer {
       context.font = '700 8px "Bahnschrift", "Segoe UI", Arial, sans-serif';
       context.letterSpacing = "1.4px";
       context.fillStyle = AppUtils.hexToRGBA(accent, 0.9);
-      context.fillText(eyebrow.toUpperCase(), point.x + 13, point.y);
+      context.fillText(eyebrow.toUpperCase(), 13, 0);
 
       context.font = '600 10.5px "Bahnschrift", "Segoe UI", Arial, sans-serif';
       context.letterSpacing = "1.2px";
       context.fillStyle = "rgba(244, 240, 232, 0.94)";
-      context.fillText(title.toUpperCase(), point.x + 13, point.y + 15);
+      context.fillText(title.toUpperCase(), 13, 15);
 
       context.font = '500 7.5px "Segoe UI", Arial, sans-serif';
       context.letterSpacing = "0.7px";
       context.fillStyle = "rgba(244, 240, 232, 0.4)";
-      context.fillText(`${years} · ${band.subtitle || ""}`.toUpperCase(), point.x + 13, point.y + 32);
+      context.fillText(`${years} · ${band.subtitle || ""}`.toUpperCase(), 13, 32);
+      context.restore();
     });
 
     context.letterSpacing = "0px";
@@ -508,7 +587,8 @@ class TimelineRenderer {
         return;
       }
 
-      const point = this.camera.worldToScreen(item.x, item.y);
+      const position = state.overviewFilmsOnly && item.overview ? item.overview : item;
+      const point = this.camera.worldToScreen(position.x, position.y);
       const width = Math.max(12, item.width * this.camera.zoom);
       const height = Math.max(10, item.height * this.camera.zoom);
 
@@ -522,6 +602,7 @@ class TimelineRenderer {
         hovered: state.hoveredId === item.id,
         searched: state.searchMatches.has(item.id),
         watched: state.watched.has(item.id),
+        overview: state.overviewFilmsOnly,
         reducedMotion: state.reducedMotion,
         time
       });
@@ -538,6 +619,25 @@ class TimelineRenderer {
     const active = state.selected || state.hovered;
 
     context.save();
+
+    if (state.overview) {
+      const plateWidth = width + 8;
+      const plateHeight = height + 4;
+      context.beginPath();
+      this.roundRect(
+        context,
+        point.x - plateWidth / 2,
+        point.y - plateHeight / 2,
+        plateWidth,
+        plateHeight,
+        3
+      );
+      context.fillStyle = "rgba(244, 240, 232, 0.11)";
+      context.fill();
+      context.strokeStyle = AppUtils.hexToRGBA(accent, 0.22);
+      context.lineWidth = 1;
+      context.stroke();
+    }
 
     if (active) {
       context.beginPath();

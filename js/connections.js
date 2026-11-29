@@ -1,5 +1,9 @@
 const Connections = {
   draw(context, model, camera, state) {
+    if (state.overviewFilmsOnly) {
+      return;
+    }
+
     context.save();
     context.lineCap = "round";
     context.lineJoin = "round";

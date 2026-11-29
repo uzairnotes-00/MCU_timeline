@@ -1,5 +1,7 @@
 const WATCHED_KEY = "mcu-watched-v2";
 const INTRO_KEY = "mcu-intro-v2";
+const NORMAL_MIN_ZOOM = 0.4;
+const OVERVIEW_MIN_ZOOM = 0.18;
 
 class TimelineApp {
   constructor() {
@@ -46,8 +48,10 @@ class TimelineApp {
       toast: document.getElementById("toast"),
       hints: document.getElementById("hints"),
       intro: document.getElementById("intro"),
+      introTour: document.getElementById("intro-tour"),
       introStart: document.getElementById("intro-start"),
       introOverview: document.getElementById("intro-overview"),
+      tourReplay: document.getElementById("tour-replay"),
       introOpenCheck: document.getElementById("intro-open-check"),
       introCount: document.getElementById("intro-count"),
       introMovies: document.getElementById("intro-movies"),
@@ -58,6 +62,8 @@ class TimelineApp {
 
     this.starfield = new Starfield(this.el.starfield);
     this.renderer = new TimelineRenderer(this.el.canvas, this.model, this.camera);
+    this.camera.minZoom = NORMAL_MIN_ZOOM;
+    this.tour = new TimelineTour(this);
     this.watched = new Set();
     this.filters = {
       types: new Set(),
@@ -69,6 +75,7 @@ class TimelineApp {
     this.showBridges = true;
     this.showHidden = false;
     this.overviewFilmsOnly = false;
+    this.preOverviewCamera = null;
     this.searchMatches = new Set();
     this.selectedId = null;
     this.hoveredId = null;
@@ -80,6 +87,7 @@ class TimelineApp {
     this.toastTimer = 0;
     this.hoverTimer = 0;
     this.introDismissed = false;
+    this.fitHintShown = false;
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
@@ -231,7 +239,7 @@ class TimelineApp {
     canvas.addEventListener("wheel", (event) => this.onWheel(event), { passive: false });
 
     this.el.btnReset.addEventListener("click", () => this.resetView());
-    this.el.btnOverview.addEventListener("click", () => this.overview());
+    this.el.btnOverview.addEventListener("click", () => this.toggleOverview());
     this.el.btnNext.addEventListener("click", () => this.nextUnwatched());
     this.el.btnExplore.addEventListener("click", () => this.toggleToolbar());
     this.el.btnChecklist.addEventListener("click", () => this.toggleChecklist());
@@ -353,6 +361,11 @@ class TimelineApp {
     this.el.panelBody.addEventListener("error", markMissingImage, true);
     this.el.hoverCardBody.addEventListener("error", markMissingImage, true);
 
+    this.el.introTour.addEventListener("click", () => {
+      this.dismissIntro({ immediate: true });
+      this.tour.start();
+    });
+
     this.el.introStart.addEventListener("click", () => {
       this.dismissIntro();
       const target = this.model.firstUnwatched(this.watched) || this.model.first(false);
@@ -377,6 +390,13 @@ class TimelineApp {
         this.dismissIntro();
       }
     });
+
+    if (this.el.tourReplay) {
+      this.el.tourReplay.addEventListener("click", () => {
+        this.dismissIntro({ immediate: true });
+        this.tour.start();
+      });
+    }
   }
 
   resize() {
@@ -386,6 +406,12 @@ class TimelineApp {
     this.camera.setViewport(width, height);
     this.starfield.resize(width, height, dpr);
     this.renderer.resize(width, height, dpr);
+
+    this.camera.minZoom = this.overviewFilmsOnly ? OVERVIEW_MIN_ZOOM : NORMAL_MIN_ZOOM;
+    if (this.overviewFilmsOnly) {
+      this.model.buildFilmOverview(this.overviewColumns());
+      this.fitVisible(true);
+    }
   }
 
   startLoop() {
@@ -429,14 +455,9 @@ class TimelineApp {
     this.el.introSeries.textContent = String(series);
     this.el.introExtras.textContent = String(extras);
 
-    const next = this.model.firstUnwatched(this.watched);
-    if (this.watched.size > 0 && next) {
-      this.el.introStart.textContent = "Continue the timeline";
-    } else if (this.watched.size > 0) {
-      this.el.introStart.textContent = "Revisit the beginning";
-    } else {
-      this.el.introStart.textContent = "Begin at the beginning";
-    }
+    this.el.introStart.textContent = this.watched.size > 0
+      ? "Continue to timeline"
+      : "Skip to timeline";
   }
 
   setupIntro() {
@@ -479,6 +500,15 @@ class TimelineApp {
     } else {
       window.setTimeout(remove, 320);
     }
+  }
+
+  startTour() {
+    this.dismissIntro({ immediate: true });
+    this.tour.start();
+  }
+
+  markTourSeen() {
+    AppUtils.sessionSet(INTRO_KEY, "1");
   }
 
   buildChecklist() {
@@ -1091,8 +1121,51 @@ class TimelineApp {
     this.el.canvas.focus({ preventScroll: true });
   }
 
+  overviewColumns() {
+    const width = window.innerWidth;
+    if (width <= 560) {
+      return 4;
+    }
+    if (width <= 900) {
+      return 5;
+    }
+    if (width <= 1100) {
+      return 6;
+    }
+    return 8;
+  }
+
+  overviewPadding() {
+    const width = window.innerWidth;
+    if (width <= 560) {
+      return 48;
+    }
+    if (width <= 900) {
+      return 72;
+    }
+    if (width <= 1100) {
+      return 96;
+    }
+    return 190;
+  }
+
   overview() {
+    if (this.overviewFilmsOnly) {
+      return;
+    }
+
+    if (this.model.filmOverviewItems().length === 0) {
+      this.showToast("No films match these filters.");
+      return;
+    }
+
+    this.preOverviewCamera = {
+      x: this.camera.x,
+      y: this.camera.y,
+      zoom: this.camera.zoom
+    };
     this.overviewFilmsOnly = true;
+    this.camera.minZoom = OVERVIEW_MIN_ZOOM;
     document.body.classList.add("is-overview");
     this.el.btnOverview.setAttribute("aria-pressed", "true");
     this.closePanel();
@@ -1100,9 +1173,17 @@ class TimelineApp {
     this.closeChecklist();
     this.clearHover();
 
-    const bounds = this.model.filmOverviewBounds();
-    this.camera.fit(bounds, 190, 1, this.reducedMotion);
+    const bounds = this.model.filmOverviewBounds(this.overviewColumns());
+    this.camera.fit(bounds, this.overviewPadding(), 1, this.reducedMotion);
     this.el.canvas.focus({ preventScroll: true });
+  }
+
+  toggleOverview() {
+    if (this.overviewFilmsOnly) {
+      this.exitOverview({ restoreCamera: true });
+    } else {
+      this.overview();
+    }
   }
 
   exitOverview(options = {}) {
@@ -1111,19 +1192,50 @@ class TimelineApp {
     }
 
     this.overviewFilmsOnly = false;
+    this.camera.minZoom = NORMAL_MIN_ZOOM;
     document.body.classList.remove("is-overview");
     this.el.btnOverview.setAttribute("aria-pressed", "false");
 
-    if (options.fitView !== false && !options.silent) {
+    const saved = this.preOverviewCamera;
+    this.preOverviewCamera = null;
+
+    if (options.restoreCamera && saved) {
+      this.camera.focusOn(saved.x, saved.y, saved.zoom, this.reducedMotion);
+    } else if (options.fitView !== false && !options.silent) {
       this.fitVisible();
     }
   }
 
   fitVisible(immediate = this.reducedMotion) {
     const bounds = this.overviewFilmsOnly
-      ? this.model.filmOverviewBounds()
+      ? this.model.filmOverviewBounds(this.overviewColumns())
       : this.model.visibleBounds();
-    this.camera.fit(bounds, 190, 1, immediate, this.rightPanelOffset());
+    const padding = this.overviewFilmsOnly ? this.overviewPadding() : 190;
+    const offset = this.rightPanelOffset();
+
+    if (!this.overviewFilmsOnly) {
+      const width = Math.max(1, bounds.maxX - bounds.minX);
+      const height = Math.max(1, bounds.maxY - bounds.minY);
+      const panelGutter = Math.abs(offset) * 2;
+      const availableWidth = Math.max(220, this.camera.width - padding * 2 - panelGutter);
+      const availableHeight = Math.max(220, this.camera.height - padding * 2);
+      const fitZoom = Math.min(availableWidth / width, availableHeight / height, 1);
+
+      if (fitZoom < this.camera.minZoom) {
+        const first = this.model.first(true) || this.model.first(false);
+        if (first) {
+          const zoom = 1.02;
+          this.camera.focusOn(first.x + offset / zoom, first.y, zoom, immediate);
+          if (!this.fitHintShown) {
+            this.fitHintShown = true;
+            this.showToast("Too many titles to fit. Showing the first title \u2014 use Film overview for all films.");
+          }
+          return;
+        }
+      }
+    }
+
+    this.camera.fit(bounds, padding, 1, immediate, offset);
   }
 
   rightPanelOffset() {
@@ -1235,7 +1347,7 @@ class TimelineApp {
       }
       if (this.overviewFilmsOnly) {
         event.preventDefault();
-        this.exitOverview();
+        this.exitOverview({ restoreCamera: true });
         return;
       }
       return;
@@ -1279,7 +1391,7 @@ class TimelineApp {
       this.toggleToolbar(true);
     } else if (key === "o") {
       event.preventDefault();
-      this.overview();
+      this.toggleOverview();
     } else if (key === "r") {
       event.preventDefault();
       this.resetView();
@@ -1294,6 +1406,9 @@ class TimelineApp {
       this.showBridges = !this.showBridges;
       this.el.filterBridges.checked = this.showBridges;
       this.showToast(this.showBridges ? "Universe bridges visible." : "Universe bridges hidden.");
+    } else if (key === "t") {
+      event.preventDefault();
+      this.startTour();
     }
   }
 
@@ -1303,7 +1418,15 @@ class TimelineApp {
     }
 
     event.preventDefault();
-    this.exitOverview({ fitView: false, silent: true });
+    const overviewItem = this.overviewFilmsOnly
+      ? this.model.hitTest(
+        event.clientX,
+        event.clientY,
+        this.camera,
+        (candidate) => candidate.type === "movie",
+        true
+      )
+      : null;
     this.el.canvas.focus({ preventScroll: true });
     this.clearHover();
 
@@ -1319,7 +1442,9 @@ class TimelineApp {
     });
 
     if (this.pointers.size === 1) {
-      const item = this.model.hitTest(event.clientX, event.clientY, this.camera);
+      const item = this.overviewFilmsOnly
+        ? overviewItem
+        : this.model.hitTest(event.clientX, event.clientY, this.camera);
       this.gesture = {
         mode: "press",
         startX: event.clientX,
@@ -1422,8 +1547,14 @@ class TimelineApp {
       this.gesture = null;
       this.el.canvas.classList.remove("is-dragging");
 
-      if (gesture && gesture.mode === "press" && !gesture.moved && gesture.pending) {
-        this.selectById(gesture.pending.id);
+      if (gesture && gesture.mode === "press" && !gesture.moved) {
+        if (gesture.pending) {
+          this.selectById(gesture.pending.id);
+        } else if (this.overviewFilmsOnly) {
+          this.exitOverview({ restoreCamera: true });
+        } else if (event.pointerType === "mouse") {
+          this.updateHover(event);
+        }
       } else if (event.pointerType === "mouse") {
         this.updateHover(event);
       }
@@ -1458,13 +1589,15 @@ class TimelineApp {
 
   onWheel(event) {
     event.preventDefault();
-    this.exitOverview({ fitView: false, silent: true });
     const delta = event.deltaMode === 1
       ? event.deltaY * 16
       : event.deltaMode === 2
         ? event.deltaY * this.camera.height
         : event.deltaY;
     const factor = Math.exp(-delta * 0.0014);
+    if (!this.overviewFilmsOnly) {
+      this.exitOverview({ fitView: false, silent: true, restoreCamera: true });
+    }
     this.camera.zoomAt(event.clientX, event.clientY, factor);
     this.clearHover();
   }
@@ -1477,7 +1610,13 @@ class TimelineApp {
     const predicate = this.overviewFilmsOnly
       ? (candidate) => candidate.type === "movie"
       : null;
-    const item = this.model.hitTest(event.clientX, event.clientY, this.camera, predicate);
+    const item = this.model.hitTest(
+      event.clientX,
+      event.clientY,
+      this.camera,
+      predicate,
+      this.overviewFilmsOnly
+    );
 
     if (!item) {
       this.clearHover();
